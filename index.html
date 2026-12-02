@@ -1,0 +1,1234 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121316"><meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="W&amp;T HUB"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="artifact-thumbnail" href="thumb.png"><title>W&amp;T HUB</title><style>
+:root{color-scheme:dark;--bg:#121316;--card:#1B1D22;--ink:#D5EAEF;--mute:#8E9AA4;--line:#2C3038;--ice:#C2DCE0;--lav:#858BF2;--frost:#D5EAEF;--acc:#C2DCE0;--onacc:#121316;--acc2:#23263A;--bor:#858BF2;--bor2:#22253A;--ok:#5FD39A;--okbg:#11251B;--warn:#F2C14E;--warnbg:#2A220E;--bad:#FF7A7A;--badbg:#3A1618;--info:#A8AEFF;--infobg:#1E2033;--r:16px;
+  --aura:linear-gradient(120deg,#D5EAEF 0%,#C2DCE0 42%,#858BF2 100%);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--grain),radial-gradient(55% 38% at 12% 0%,rgba(133,139,242,.18),transparent 70%),radial-gradient(45% 32% at 100% 28%,rgba(194,220,224,.10),transparent 70%),radial-gradient(50% 30% at 30% 100%,rgba(133,139,242,.08),transparent 70%)}
+#app{max-width:760px;margin:0 auto;padding:max(0px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 2px 10px;border-bottom:3px solid;border-image:var(--aura) 1;margin-bottom:8px}
+.brand h1{margin:0;font-size:21px;letter-spacing:-.2px;color:var(--acc)}.brand h1 img{height:40px;width:auto;display:block}.brand small{color:var(--mute);font-style:italic;display:block;font-size:12.5px}
+.city{font-size:12.5px;color:var(--mute);text-align:right}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 8px;border-radius:99px;background:var(--acc2);color:var(--acc);white-space:nowrap}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(27,29,34,.97);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom .in{display:flex;width:100%;max-width:760px}
+nav.bottom button{flex:1;min-width:0;background:none;border:0;border-top:3px solid transparent;color:var(--mute);padding:6px 1px 6px;font:inherit;font-size:9.5px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;overflow:hidden}
+nav.bottom button b{font-size:17px;line-height:1.1;font-weight:400}nav.bottom button.on{color:var(--acc);font-weight:700;border-image:var(--aura) 1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}
+.card h2{margin:0 0 8px;font-size:15px;color:var(--acc)}.card h3{margin:12px 0 6px;font-size:13.5px}
+.hero{background:var(--grain),radial-gradient(120% 140% at 0% 0%,rgba(133,139,242,.34),transparent 60%),radial-gradient(90% 120% at 100% 100%,rgba(194,220,224,.18),transparent 55%),var(--card);color:var(--ink);border:1px solid rgba(194,220,224,.22)}
+.hero .l{font-size:12.5px;opacity:.85}.hero .v{font-size:32px;font-weight:700;letter-spacing:-.5px;color:var(--frost)}.hero .s{font-size:12.5px;opacity:.9;margin-top:4px}
+.hero h2{color:var(--frost)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{margin:0}
+.k{font-size:12px;color:var(--mute)}.v{font-size:19px;font-weight:650}.sub{font-size:12px;color:var(--mute)}
+.brl{display:block;font-size:11.5px;color:var(--mute);font-weight:400}.hero .brl{color:rgba(213,234,239,.85)}
+.bar{display:grid;grid-template-columns:96px 1fr 70px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.bar .bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .bt{background:var(--line);border-radius:6px;height:10px;overflow:hidden}.bar .bt i{display:block;height:100%;border-radius:6px}.bar .bv{text-align:right;font-variant-numeric:tabular-nums}
+.prog{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--aura)}
+.alert{padding:9px 11px;border-radius:10px;margin:6px 0;font-size:13.5px}.alert.bad{background:var(--badbg);color:var(--bad)}.alert.warn{background:var(--warnbg);color:var(--warn)}.alert.info{background:var(--infobg);color:var(--info)}.alert.ok{background:var(--okbg);color:var(--ok)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600;margin-right:4px}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.warn{background:var(--warnbg);color:var(--warn)}.badge.bad{background:var(--badbg);color:var(--bad)}.badge.info{background:var(--infobg);color:var(--info)}.badge.mute{background:var(--line);color:var(--mute)}.badge.bor{background:var(--bor2);color:var(--bor)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}.row:first-of-type{border-top:0}
+.row .main{min-width:0;flex:1}.row .t{font-weight:600;overflow-wrap:anywhere}.row .amt{font-weight:650;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.amt.pos{color:var(--ok)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+button.btn,a.btn{font:inherit;font-size:13.5px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+button.btn.p{background:var(--grain),var(--aura);color:var(--onacc);border-color:transparent;font-weight:600}button.btn.b{background:var(--bor);color:var(--onacc);border-color:var(--bor)}button.btn.d{color:var(--bad)}button.btn.s,a.btn.s{padding:5px 9px;font-size:12.5px}
+.seg{display:flex;background:var(--line);border-radius:10px;padding:3px;gap:3px;margin:8px 0}.seg button{flex:1;border:0;background:none;padding:7px 4px;border-radius:8px;font:inherit;font-size:13px;color:var(--mute);cursor:pointer}.seg button.on{background:var(--card);color:var(--acc);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.filters .full{grid-column:1/-1}
+label.f{display:block;font-size:12.5px;color:var(--mute);margin-bottom:10px}
+.fg{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}.fg>*{grid-column:1/-1;min-width:0}.fg>.half{grid-column:auto}
+details.adv{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin:4px 0 10px}details.adv>summary{cursor:pointer;font-size:13px;color:var(--acc);font-weight:600}details.adv>.fg{margin-top:10px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-top:3px}textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px 22px;border-top:1px solid rgba(133,139,242,.55)}
+@media(min-width:700px){.overlay{align-items:center}.modal{border-radius:18px}}
+.modal h2{margin:0 0 12px;font-size:17px;color:var(--acc)}.modal .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:8px;position:sticky;bottom:-22px;background:var(--bg);padding:8px 0}
+.empty{text-align:center;color:var(--mute);padding:22px 8px;font-size:14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--card);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:13.5px;z-index:60;max-width:90vw;border-bottom:3px solid var(--bor)}
+.note{font-size:12px;color:var(--mute);margin:6px 0}.est{font-style:italic}
+details summary{cursor:pointer;font-weight:600;font-size:14px}details p,details li{font-size:13.5px;color:var(--mute)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;margin-top:6px}.kv span:nth-child(odd){color:var(--mute)}
+a{color:var(--lav)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}table.t th,table.t td{padding:6px 4px;text-align:right;border-top:1px solid var(--line)}table.t th:first-child,table.t td:first-child{text-align:left}table.t th{color:var(--mute);font-weight:500;border-top:0}
+pre.out{white-space:pre-wrap;word-break:break-word;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:260px;overflow:auto}
+.day{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:var(--card)}.day.today{border-color:var(--bor);box-shadow:inset 3px 0 0 var(--bor)}.day.off{background:repeating-linear-gradient(135deg,var(--card) 0 6px,#22252B 6px 12px)}
+.day .dh{display:flex;justify-content:space-between;align-items:center;font-weight:650}.shift{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer}.chips button.on{background:var(--aura);color:var(--onacc);border-color:transparent}
+svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:14px}svg.map text{font-family:inherit}
+.pbar{display:flex;gap:4px;margin:6px 0}.pbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}.pbar i.on{background:var(--aura)}
+.bigbtn{width:100%;padding:12px;font-size:15px}
+.cal{margin:6px 0}.cal-row{display:grid;grid-template-columns:repeat(7,1fr) 62px;gap:2px;margin-bottom:2px;align-items:stretch}
+.cal-h span{font-size:11px;color:var(--mute);text-align:center;padding:2px 0}
+.cal-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;border:0;background:var(--card);border-radius:8px;color:var(--ink);padding:2px;cursor:pointer;font:inherit}
+.cal-d .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:13px}
+.cal-d .h{font-size:10px;color:var(--mute);min-height:12px}
+.cal-d.out{opacity:.35}
+.cal-d.work .n{border:2px solid var(--acc);font-weight:700;color:var(--acc)}
+.cal-d.off{background:repeating-linear-gradient(135deg,var(--card) 0 5px,#24272E 5px 10px)}.cal-d.off .n{color:var(--mute);font-weight:700}.cal-d.off .h{color:var(--mute)}
+.cal-d.today{outline:2px solid var(--lav)}
+.cal-w{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);border-radius:8px;font-size:13px;text-align:center}.cal-w span{font-size:10px;color:var(--lav)}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0}
+.cal-leg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute);margin:4px 0 10px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px}.dot.work{border:2px solid var(--acc)}.dot.off{background:repeating-linear-gradient(135deg,#3A3E47 0 2px,#24272E 2px 4px)}
+.cal-d.plan .n{border:2px dashed var(--lav);color:var(--info)}.cal-d.plan .h{color:var(--info)}
+.dot.plan{border:2px dashed var(--lav)}
+
+/* ---------- app feel ---------- */
+html{overscroll-behavior-y:none;scroll-behavior:smooth}
+body{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-font-smoothing:antialiased}
+button,a,summary,.cal-d,.chips button,.seg button{touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .12s ease,background-color .18s ease,opacity .18s ease,color .18s ease,border-color .18s ease}
+button:active,.cal-d:active{transform:scale(.95);opacity:.85}
+button.btn{min-height:40px}button.btn.s{min-height:40px}.seg button{min-height:40px}.chips button{min-height:40px}
+nav.bottom button{min-height:52px;font-size:10px}nav.bottom button.on b{transform:translateY(-1px) scale(1.12)}nav.bottom button b{transition:transform .2s ease}
+input,select,textarea{min-height:44px;font-size:16px}
+.card{box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 6px 18px rgba(0,0,0,.35)}
+.hero{box-shadow:0 8px 28px rgba(133,139,242,.16)}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes mup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+#app.swap>.card,#app.swap>.day,#app.swap>.seg,#app.swap>.chips,#app.swap>.alert{animation:vin .26s ease both}
+#app.swap>.card:nth-child(n+5){animation-delay:.04s}
+.overlay{animation:fade .18s ease}.modal{animation:mup .26s cubic-bezier(.2,.8,.2,1)}
+.toast{animation:mup .2s ease}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><div id="app"></div><script>
+/* ===== W&T HUB core: pure logic (no DOM) ===== */
+const CATS_DEFAULT = ['Moradia','Alimentação','Supermercado','Transporte','Compras','Lazer','Viagens','Saúde','Telefone','Serviços','Taxas','Outros'];
+const PAY_METHODS = ['Cartão de débito','Cartão de crédito','Dinheiro','Zelle/Transferência','Apple/Google Pay','Outro'];
+const TRIP_CATS = ['Transporte','Hospedagem','Lazer (ingressos)','Alimentação','Outros'];
+const TRIP_STATUS = ['Estimativa','Pendente','Confirmada','Paga'];
+const WISH_STATUS = ['Quero comprar','Monitorando','Boa oferta','Comprado','Descartado'];
+const PRIORITY = ['Alta','Média','Baixa'];
+const BANK_TYPES = ['Checking','Savings','Cartão de crédito','Credit union (conta)','Outro'];
+const BANK_STAGES = ['Pesquisando','Escolhida','Conta aberta','Requisitos em andamento','Bônus recebido','Descartada'];
+const SLOT_STAGES = ['Escolhida','Conta aberta','Requisitos em andamento','Bônus recebido'];
+const ELIG = ['Regras publicadas compatíveis','Confirmar com o banco','Não compatível'];
+const OFFER_STATUS = ['Ativa (confirmada)','Não confirmada','Encerrada'];
+const PLACE_CATS = ['Housing','Resort/Trabalho','Compras','Supermercado','Lazer','Trilha','Parque/Praça','Outro'];
+const WORTH = ['Imperdível','Vale a pena','Opcional'];
+const DIFF = ['Fácil','Moderada','Difícil','—'];
+const PPY = { weekly: 52, biweekly: 26, semimonthly: 24, monthly: 12 };
+const FED_DEFAULT = 9; // aproximação (%), editável — ver Ajustes
+
+/* Fonte: Tax Foundation, State & Local Sales Tax Rates (1 jul 2026): [UF, nome, estado%, média local%] ;
+   renda: Tax Foundation 2026 (single). d = dedução+isenção; cr = crédito; b = faixas [limite, alíquota] */
+const STATES = [
+ ['AL','Alabama',4,5.46,{d:4500,b:[[500,.02],[3000,.04],[1e12,.05]]}],['AK','Alaska',0,1.82,null],['AZ','Arizona',5.6,2.94,{d:8350,b:[[1e12,.025]]}],
+ ['AR','Arkansas',6.5,2.98,{d:2470,cr:29,b:[[4600,.02],[1e12,.039]]}],['CA','California',7.25,1.78,{d:5540,cr:153,b:[[11079,.01],[26264,.02],[41452,.04],[57542,.06],[1e12,.08]]}],
+ ['CO','Colorado',2.9,4.99,{d:16100,b:[[1e12,.044]]}],['CT','Connecticut',6.35,0,{d:15000,b:[[10000,.02],[50000,.045],[1e12,.055]]}],
+ ['DE','Delaware',0,0,{d:3250,cr:110,b:[[2000,.022],[5000,.039],[10000,.048],[20000,.052],[1e12,.0555]]}],['DC','Washington DC',6,0,{d:16100,b:[[10000,.04],[40000,.06],[60000,.065],[1e12,.085]]}],
+ ['FL','Florida',6,.98,null],['GA','Georgia',4,3.56,{d:12000,b:[[1e12,.0519]]}],['HI','Hawaii',4,.5,{d:5544,b:[[9600,.014],[14400,.032],[19200,.055],[24000,.064],[36000,.068],[1e12,.072]]}],
+ ['ID','Idaho',6,.03,{d:16100,b:[[1e12,.053]]}],['IL','Illinois',6.25,2.73,{d:2925,b:[[1e12,.0495]]}],['IN','Indiana',7,0,{d:1000,b:[[1e12,.0295]]}],
+ ['IA','Iowa',6,.94,{d:16100,cr:40,b:[[1e12,.038]]}],['KS','Kansas',6.5,2.21,{d:12765,b:[[23000,.052],[1e12,.0558]]}],['KY','Kentucky',6,0,{d:3360,b:[[1e12,.035]]}],
+ ['LA','Louisiana',5,5.13,{d:12875,b:[[1e12,.03]]}],['ME','Maine',5.5,0,{d:13650,b:[[27399,.058],[64849,.0675],[1e12,.0715]]}],['MD','Maryland',6,0,{d:6550,b:[[1000,.02],[2000,.03],[3000,.04],[100000,.0475],[1e12,.05]]}],
+ ['MA','Massachusetts',6.25,0,{d:4400,b:[[1083150,.05],[1e12,.09]]}],['MI','Michigan',6,0,{d:5900,b:[[1e12,.0425]]}],['MN','Minnesota',6.88,1.26,{d:15300,b:[[33310,.0535],[109430,.068],[1e12,.0785]]}],
+ ['MS','Mississippi',7,.06,{d:8300,b:[[1e12,.04]]}],['MO','Missouri',4.23,4.22,{d:16100,b:[[1348,.02],[2696,.025],[4044,.03],[1e12,.047]]}],['MT','Montana',0,0,{d:16100,b:[[47500,.047],[1e12,.0565]]}],
+ ['NE','Nebraska',5.5,1.48,{d:8850,cr:176,b:[[4130,.0246],[24760,.0351],[1e12,.0455]]}],['NV','Nevada',6.85,1.39,null],['NH','New Hampshire',0,0,null],
+ ['NJ','New Jersey',6.63,0,{d:1000,b:[[20000,.014],[35000,.0175],[40000,.035],[75000,.0553],[1e12,.0637]]}],['NM','New Mexico',4.88,2.8,{d:16100,b:[[5500,.015],[16500,.032],[33500,.043],[1e12,.047]]}],
+ ['NY','New York',4,4.54,{d:8000,b:[[8500,.039],[11700,.044],[13900,.0515],[80650,.054],[215400,.059],[1e12,.0685]]}],['NC','North Carolina',4.75,2.35,{d:12750,b:[[1e12,.0399]]}],
+ ['ND','North Dakota',5,2.09,{d:16100,b:[[48475,.0195],[1e12,.025]]}],['OH','Ohio',5.75,1.54,{d:0,b:[[26050,0],[1e12,.0275]]}],['OK','Oklahoma',4.5,4.56,{d:7350,b:[[3750,.025],[7200,.035],[1e12,.045]]}],
+ ['OR','Oregon',0,0,{d:2910,cr:256,b:[[4550,.0475],[11400,.0675],[125000,.0875],[1e12,.099]]}],['PA','Pennsylvania',6,.34,{d:0,b:[[1e12,.0307]]}],['RI','Rhode Island',7,0,{d:16450,b:[[82050,.0375],[186450,.0475],[1e12,.0599]]}],
+ ['SC','South Carolina',6,1.49,{d:8350,b:[[3640,0],[18230,.03],[1e12,.06]]}],['SD','South Dakota',4.2,1.91,null],['TN','Tennessee',7,2.61,null],['TX','Texas',6.25,1.95,null],
+ ['UT','Utah',6.1,1.32,{d:0,cr:966,b:[[1e12,.045]]}],['VT','Vermont',6,.43,{d:12950,b:[[49400,.0335],[119700,.066],[1e12,.076]]}],['VA','Virginia',5.3,.47,{d:9680,b:[[3000,.02],[5000,.03],[17000,.05],[1e12,.0575]]}],
+ ['WA','Washington',6.5,3.07,null],['WV','West Virginia',6,.6,{d:2000,b:[[10000,.0222],[25000,.0296],[40000,.0333],[1e12,.0444]]}],['WI','Wisconsin',5,.72,{d:14660,b:[[15110,.035],[51950,.044],[1e12,.053]]}],['WY','Wyoming',4,1.39,null]
+].map(a => ({ c: a[0], n: a[1], st: a[2], loc: a[3], inc: a[4] }));
+const stateOf = c => STATES.find(s => s.c === c) || null;
+const STATE_OPTS = STATES.map(s => ({ v: s.c, l: `${s.n} (${s.c})` }));
+
+const defaultJob = (main) => ({ id: uid(), name: '', role: '', rate: '', otThreshold: 40, otMult: 1.5, main: !!main });
+const defaultState = () => ({
+  v: 2, at: 0,
+  setup: { done:false, city:'Hunter, New York, USA', state:'NY', localSales:4, employerNote:'', freq:'biweekly', anchor:'', day1:'', day2:'', hoursWeek:'', monthlyBudget:'', goal:'', goalDate:'', openingBalance:'', openingDate:'', fx:'', fxDate:'', showBRL:false, fixed:[], catBudgets:{}, jobs:[defaultJob(true)], fedPct:'', stateTaxPct:'', ficaExempt:true, useLearned:true, maxBanks:3 },
+  categories: CATS_DEFAULT.slice(),
+  incomes: [], expenses: [], agenda: [], wishlist: [], trips: [], banks: [], places: []
+});
+function normalizeState(o) {
+  const d = defaultState(); const S = Object.assign(d, o || {});
+  S.setup = Object.assign(defaultState().setup, (o && o.setup) || {});
+  const su = S.setup;
+  const olds = (o && o.setup) || {};
+  if (!Array.isArray(olds.jobs) || !olds.jobs.length) {
+    const j = defaultJob(true); const old = olds; j.name = old.employer || ''; j.role = old.role || ''; j.rate = old.rate === undefined ? '' : old.rate; su.jobs = [j];
+  }
+  su.jobs.forEach(j => { if (j.otThreshold == null || j.otThreshold === '') j.otThreshold = 40; if (j.otMult == null || j.otMult === '') j.otMult = 1.5; if (!j.id) j.id = uid(); });
+  ['agenda', 'incomes', 'expenses', 'wishlist', 'trips', 'banks', 'places', 'categories'].forEach(k => { if (!Array.isArray(S[k])) S[k] = d[k]; });
+  S.v = 2; return S;
+}
+
+const sum = a => a.reduce((x, y) => x + (Number(y) || 0), 0);
+const p2 = n => String(n).padStart(2, '0');
+function uid() { return Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4); }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => { u = String(u || '').trim(); return /^https:\/\//i.test(u) ? u : ''; };
+
+function num(v) {
+  if (v === null || v === undefined || v === '') return null;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  let s = String(v).trim().replace(/[^\d.,\-]/g, '');
+  if (!s || s === '-') return null;
+  const lc = s.lastIndexOf(','), ld = s.lastIndexOf('.');
+  if (lc > -1 && ld > -1) { s = lc > ld ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, ''); }
+  else if (lc > -1) {
+    const parts = s.split(',');
+    if (parts.length > 2 || (parts.length === 2 && /^\d{1,3}$/.test(parts[0]) && parts[1].length === 3)) s = s.replace(/,/g, '');
+    else s = parts[0] + '.' + parts[1];
+  }
+  const n = parseFloat(s);
+  return isFinite(n) ? n : null;
+}
+
+/* dates (ISO yyyy-mm-dd, UTC math) */
+const d2n = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+const n2d = n => { const d = new Date(n * 864e5); return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()); };
+const addDays = (iso, k) => n2d(d2n(iso) + k);
+const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
+const weekStart = iso => { const n = d2n(iso); const dow = (new Date(n * 864e5).getUTCDay() + 6) % 7; return n2d(n - dow); };
+const fmtDate = iso => iso ? iso.split('-').reverse().join('/') : '—';
+const fmtDateShort = iso => iso ? iso.slice(8) + '/' + iso.slice(5, 7) : '—';
+const DOW = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+
+function paydaysInRange(su, a, b) {
+  const out = []; const A = d2n(a), B = d2n(b);
+  if (su.freq === 'weekly' || su.freq === 'biweekly') {
+    if (!su.anchor) return out;
+    const step = su.freq === 'weekly' ? 7 : 14, an = d2n(su.anchor);
+    const k = Math.ceil((A - an) / step);
+    for (let n = an + k * step; n <= B; n += step) out.push(n2d(n));
+  } else {
+    const days = su.freq === 'monthly' ? [num(su.day1)] : [num(su.day1), num(su.day2)];
+    if (days.some(d => !d || d < 1 || d > 31)) return out;
+    let [y, m] = a.split('-').map(Number); const [yb, mb] = b.split('-').map(Number);
+    while (y < yb || (y === yb && m <= mb)) {
+      const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      for (const d of days) { const iso = y + '-' + p2(m) + '-' + p2(Math.min(d, last)); const n = d2n(iso); if (n >= A && n <= B && !out.includes(iso)) out.push(iso); }
+      m++; if (m > 12) { m = 1; y++; }
+    }
+    out.sort();
+  }
+  return out;
+}
+const nextPayday = (su, T) => paydaysInRange(su, T, addDays(T, 70))[0] || null;
+const prevPayday = (su, next) => { if (!next) return null; const l = paydaysInRange(su, addDays(next, -70), addDays(next, -1)); return l[l.length - 1] || null; };
+
+/* ---------- impostos ---------- */
+function salesRate(code, su) { // % total
+  const s = stateOf(code || su.state); if (!s) return 0;
+  const home = (su.state === s.c) && num(su.localSales) != null;
+  return s.st + (home ? num(su.localSales) : Math.max(0, s.loc));
+}
+function stateIncomeRate(code, annual) { // taxa efetiva (0..1) sobre o bruto anualizado
+  const s = stateOf(code); if (!s || !s.inc || !(annual > 0)) return 0;
+  let taxable = Math.max(0, annual - (s.inc.d || 0)), tax = 0, prev = 0;
+  for (const [lim, r] of s.inc.b) { const part = Math.min(taxable, lim) - prev; if (part > 0) tax += part * r; prev = lim; if (taxable <= lim) break; }
+  tax = Math.max(0, tax - (s.inc.cr || 0));
+  return tax / annual;
+}
+function learnedRate(S) {
+  const l = S.incomes.filter(i => i.status === 'confirmado' && num(i.gross) > 0 && num(i.net) != null).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 4);
+  if (!l.length) return null;
+  const g = sum(l.map(i => num(i.gross))), n = sum(l.map(i => num(i.net)));
+  return Math.max(0, (g - n) / g);
+}
+function taxEstimate(gross, su, learned) {
+  const ppy = PPY[su.freq] || 26, annual = gross * ppy;
+  const fedRate = (num(su.fedPct) != null ? num(su.fedPct) : FED_DEFAULT) / 100;
+  const stRate = num(su.stateTaxPct) != null ? num(su.stateTaxPct) / 100 : stateIncomeRate(su.state, annual);
+  const fica = su.ficaExempt === false ? 0.0765 : 0;
+  let fed = gross * fedRate, st = gross * stRate, fi = gross * fica, src = 'regras (federal aprox. + estado + FICA)';
+  if (su.useLearned !== false && learned != null) { const tot = gross * learned, base = fed + st + fi; if (base > 0) { const sc = tot / base; fed *= sc; st *= sc; fi *= sc; } else { fed = tot; st = 0; fi = 0; } src = 'média dos seus paystubs confirmados'; }
+  return { fed, state: st, fica: fi, total: fed + st + fi, src, stRate, fedRate };
+}
+const ctxOf = S => ({ su: S.setup, jobs: S.setup.jobs || [], learned: learnedRate(S) });
+const jobOf = (ctx, id) => ctx.jobs.find(j => j.id === id) || ctx.jobs[0] || { rate: '', otMult: 1.5, otThreshold: 40 };
+
+/* incomes: estimate vs paystub */
+function incomeCalc(i, ctx) {
+  const job = jobOf(ctx, i.jobId);
+  const rate = num(i.rate) != null ? num(i.rate) : num(job.rate), mult = num(job.otMult) || 1.5;
+  const h = num(i.hours), ot = num(i.otHours), tips = num(i.tips) || 0;
+  let gross = num(i.gross), grossFromHours = false;
+  if (gross == null && rate != null && (h != null || ot != null)) { gross = (h || 0) * rate + (ot || 0) * rate * mult + tips; grossFromHours = true; }
+  const confirmed = i.status === 'confirmado';
+  const dedRaw = num(i.deductions); let net = num(i.net), est = null, autoDed = false;
+  if (confirmed) { const ded = gross != null && net != null ? gross - net : (dedRaw || 0); return { gross, ded, net: net || 0, hasNet: net != null, missingNet: net == null, estimated: false, grossFromHours, autoDed, est }; } // saldo real: só o líquido informado
+  if (net == null && gross != null) {
+    if (dedRaw != null) net = gross - dedRaw;
+    else if (!confirmed) { est = taxEstimate(gross, ctx.su, ctx.learned); net = gross - est.total; autoDed = true; }
+    else net = gross;
+  }
+  const ded = gross != null && net != null ? gross - net : (dedRaw || 0);
+  return { gross, ded, net: net || 0, hasNet: net != null, estimated: !confirmed, grossFromHours, autoDed, est };
+}
+
+function groupByCat(list) {
+  const m = {}; list.forEach(e => { const c = e.category || 'Outros'; m[c] = (m[c] || 0) + (Number(e.amount) || 0); });
+  return Object.entries(m).map(([k, v]) => ({ label: k, value: v })).sort((a, b) => b.value - a.value);
+}
+
+/* ---------- agenda / horas ---------- */
+function shiftHours(s) {
+  if (!s || s.type === 'off') return 0;
+  if (!s.start || !s.end) return Math.max(0, num(s.hours) || 0);
+  const [a, b] = [s.start, s.end].map(t => { const [h, m] = t.split(':').map(Number); return h * 60 + (m || 0); });
+  let mins = b - a; if (mins === 0) return 0; if (mins < 0) mins += 1440; // entrada = saída: inválido (0h), avisado no Início
+  return Math.max(0, (mins - (num(s.brk) || 0)) / 60);
+}
+// horas por dia da semana de ws; acumulado semanal por job -> regular x extra
+function dayBreakdown(S, ws, jobId) {
+  const ctx = ctxOf(S), jobs = jobId ? [jobOf(ctx, jobId)] : ctx.jobs; const out = [];
+  const perJob = {};
+  for (let k = 0; k < 7; k++) {
+    const date = addDays(ws, k); const dayAll = S.agenda.filter(a => a.date === date && a.type !== 'off');
+    const shifts = dayAll.filter(a => a.status !== 'Planejado'), planned = dayAll.filter(a => a.status === 'Planejado');
+    const off = S.agenda.filter(a => a.date === date && a.type === 'off');
+    const row = { date, shifts, planned, plannedHours: sum(planned.map(shiftHours)), off, hours: 0, reg: 0, ot: 0, gross: 0 };
+    jobs.forEach(j => {
+      const h = sum(shifts.filter(s => (s.jobId || ctx.jobs[0].id) === j.id).map(shiftHours));
+      const acc = perJob[j.id] = perJob[j.id] || 0, thr = num(j.otThreshold) || 40;
+      const reg = Math.max(0, Math.min(h, thr - acc)), ot = h - reg; perJob[j.id] = acc + h;
+      row.hours += h; row.reg += reg; row.ot += ot;
+      const rate = num(j.rate); if (rate != null) row.gross += reg * rate + ot * rate * (num(j.otMult) || 1.5);
+    });
+    out.push(row);
+  }
+  return out;
+}
+function weekSummary(S, ws) {
+  const ctx = ctxOf(S); const byJob = ctx.jobs.map(j => { const d = dayBreakdown(S, ws, j.id); return { job: j, hours: sum(d.map(x => x.hours)), reg: sum(d.map(x => x.reg)), ot: sum(d.map(x => x.ot)), gross: sum(d.map(x => x.gross)), hasRate: num(j.rate) != null }; });
+  return { byJob, hours: sum(byJob.map(x => x.hours)), reg: sum(byJob.map(x => x.reg)), ot: sum(byJob.map(x => x.ot)), gross: sum(byJob.map(x => x.gross)) };
+}
+function rangeHours(S, jobId, from, to) { // inclui só os dias no intervalo, mas OT respeita a semana inteira
+  const ctx = ctxOf(S), j = jobOf(ctx, jobId); let reg = 0, ot = 0;
+  for (let ws = weekStart(from); ws <= to; ws = addDays(ws, 7)) {
+    dayBreakdown(S, ws, j.id).forEach(r => { if (r.date >= from && r.date <= to) { reg += r.reg; ot += r.ot; } });
+  }
+  return { reg, ot };
+}
+function genPeriodIncomes(S, prev, next) {
+  const ctx = ctxOf(S); let n = 0, skipped = 0;
+  ctx.jobs.forEach(j => {
+    const { reg, ot } = rangeHours(S, j.id, prev, addDays(next, -1)); if (reg + ot <= 0) return;
+    const key = `period|${next}|${j.id}`; let ex = S.incomes.find(i => i.auto === key);
+    if (ex && ex.status === 'confirmado') { skipped++; return; }
+    const data = { status: 'estimado', date: next, periodStart: prev, periodEnd: addDays(next, -1), employer: j.name || 'Job', role: j.role || '', jobId: j.id, rate: num(j.rate), hours: Math.round(reg * 100) / 100, otHours: Math.round(ot * 100) / 100, auto: key, gross: null, net: null, deductions: ex ? ex.deductions : null, tips: ex ? ex.tips : null };
+    if (ex) Object.assign(ex, data); else { S.incomes.push(Object.assign({ id: uid() }, data)); }
+    n++;
+  });
+  return { n, skipped };
+}
+
+function calc(S, T) {
+  const su = S.setup, ctx = ctxOf(S), open = su.openingDate || '';
+  const hasOpening = num(su.openingBalance) != null;
+  const ob = num(su.openingBalance) || 0;
+  const inScope = d => !!d && (!open || d >= open);
+  const ex = S.expenses.filter(e => inScope(e.date));
+  const exPast = ex.filter(e => e.date <= T);
+  const incs = S.incomes.map(i => ({ i, c: incomeCalc(i, ctx) }));
+  const confScope = incs.filter(x => x.i.status === 'confirmado' && x.i.date && x.i.date <= T && inScope(x.i.date));
+  const received = sum(confScope.map(x => x.c.net));
+  const spent = sum(exPast.map(e => e.amount));
+  const balance = ob + received - spent;
+  const ym = T.slice(0, 7);
+  const monthEx = exPast.filter(e => e.date.slice(0, 7) === ym);
+  const spentMonth = sum(monthEx.map(e => e.amount));
+  const receivedMonth = sum(confScope.filter(x => x.i.date.slice(0, 7) === ym).map(x => x.c.net));
+  const ws = weekStart(T), we = addDays(ws, 6);
+  const weekEx = exPast.filter(e => e.date >= ws && e.date <= we);
+  const next = nextPayday(su, T), prev = prevPayday(su, next);
+  const periodEx = prev && next ? exPast.filter(e => e.date >= prev && e.date < next) : [];
+  const receivedPeriod = prev && next ? sum(confScope.filter(x => x.i.date >= prev && x.i.date < next).map(x => x.c.net)) : 0;
+  const pending = incs.filter(x => x.i.status !== 'confirmado');
+  const pendingNet = sum(pending.map(x => x.c.net));
+  const scheduledExpenses = sum(ex.filter(e => e.date > T).map(e => e.amount));
+  let avgDaily = null, projectedSpend = null, projectedBalance = null, daysToNext = null;
+  const win = ex.filter(e => e.date <= T && e.date >= addDays(T, -29));
+  if (win.length) {
+    const first = win.reduce((m, e) => e.date < m ? e.date : m, T);
+    avgDaily = sum(win.map(e => e.amount)) / Math.max(d2n(T) - d2n(first) + 1, 7);
+  }
+  if (next) daysToNext = d2n(next) - d2n(T);
+  if (avgDaily != null && daysToNext != null) { projectedSpend = avgDaily * daysToNext; projectedBalance = balance - projectedSpend; }
+  let nextPay = null;
+  const estOnNext = next ? pending.find(x => x.i.date === next) : null;
+  if (estOnNext) nextPay = { net: estOnNext.c.net, gross: estOnNext.c.gross, kind: estOnNext.i.auto ? 'estimativa gerada da sua agenda' : 'estimativa cadastrada' };
+  else {
+    const rate = num((ctx.jobs[0] || {}).rate), hw = num(su.hoursWeek);
+    if (rate != null && hw != null) {
+      const pd = prev && next ? d2n(next) - d2n(prev) : ({ weekly: 7, biweekly: 14, semimonthly: 15, monthly: 30 })[su.freq];
+      const g = rate * hw * pd / 7; const t = taxEstimate(g, su, ctx.learned);
+      nextPay = { net: g - t.total, gross: g, kind: 'horas previstas × salário/hora, com impostos estimados' };
+    }
+  }
+  const goal = num(su.goal); let goalPct = null, perWeek = null, weeksLeft = null;
+  if (goal) { goalPct = Math.max(0, balance / goal); if (su.goalDate) { weeksLeft = (d2n(su.goalDate) - d2n(T)) / 7; if (weeksLeft > 0) perWeek = Math.max(0, goal - balance) / weeksLeft; } }
+  const alerts = [];
+  const mb = num(su.monthlyBudget);
+  if (mb) { const p = spentMonth / mb; if (p > 1) alerts.push({ lvl: 'bad', t: `Orçamento do mês estourado: ${Math.round(p * 100)}% usado.` }); else if (p >= .8) alerts.push({ lvl: 'warn', t: `Você já usou ${Math.round(p * 100)}% do orçamento do mês.` }); }
+  const byCatMonth = groupByCat(monthEx);
+  Object.entries(su.catBudgets || {}).forEach(([c, v]) => {
+    const b = num(v); if (!b) return; const s = (byCatMonth.find(x => x.label === c) || { value: 0 }).value; const p = s / b;
+    if (p > 1) alerts.push({ lvl: 'bad', t: `${c}: estourou o limite (${Math.round(p * 100)}%).` }); else if (p >= .8) alerts.push({ lvl: 'warn', t: `${c}: ${Math.round(p * 100)}% do limite.` });
+  });
+  if (balance < 0) alerts.push({ lvl: 'bad', t: 'Saldo registrado negativo — confira lançamentos e saldo inicial.' });
+  const missingNet = incs.filter(x => x.i.status === 'confirmado' && x.c.missingNet).length;
+  if (missingNet) alerts.push({ lvl: 'warn', t: `${missingNet} pagamento(s) recebido(s) sem valor líquido: não entram no saldo até você informar o líquido.` });
+  const overdue = pending.filter(x => x.i.date && x.i.date < T);
+  if (overdue.length) alerts.push({ lvl: 'info', t: `${overdue.length} pagamento(s) estimado(s) com data passada: confirme com o paystub para entrar no saldo.` });
+  const wk = weekSummary(S, ws);
+  if (wk.ot > 0) alerts.push({ lvl: 'info', t: `Esta semana você já tem ${wk.ot.toFixed(1)}h de hora extra (${[...new Set(wk.byJob.filter(x => x.ot > 0).map(x => String(num(x.job.otMult) || 1.5).replace('.', ',') + '×'))].join(' / ')}).` });
+  const sameTime = S.agenda.filter(a => a.type !== 'off' && a.start && a.start === a.end).length;
+  if (sameTime) alerts.push({ lvl: 'warn', t: `${sameTime} turno(s) com entrada igual à saída: não contam horas. Corrija o horário no Trabalho.` });
+  S.banks.forEach(b => { const d = bankDeadline(b, T); if (d && d.left <= 14 && b.stage !== 'Bônus recebido' && b.stage !== 'Descartada') alerts.push({ lvl: d.left < 0 ? 'bad' : 'warn', t: `${b.name}: prazo do bônus ${d.left < 0 ? 'venceu' : 'em ' + d.left + ' dia(s)'} (${fmtDate(d.date)}).` }); });
+  return { hasOpening, balance, received, missingNet, spent, spentMonth, receivedMonth, ws, we, spentWeek: sum(weekEx.map(e => e.amount)), receivedWeek: sum(confScope.filter(x => x.i.date >= ws && x.i.date <= we).map(x => x.c.net)),
+    next, prev, daysToNext, spentPeriod: sum(periodEx.map(e => e.amount)), receivedPeriod, pendingNet, pendingCount: pending.length, scheduledExpenses,
+    avgDaily, projectedSpend, projectedBalance, nextPay, goal, goalPct, perWeek, weeksLeft, alerts, byCatMonth, week: wk,
+    byCatWeek: groupByCat(weekEx), byCatPeriod: groupByCat(periodEx), byCatAll: groupByCat(exPast), monthBudget: mb };
+}
+
+/* wishlist (imposto automático pelo estado) */
+function wishCalc(w, T, su) {
+  su = su || defaultState().setup;
+  const price = num(w.price), avg = num(w.avg), target = num(w.target), max = num(w.max), ship = num(w.shipping) || 0;
+  const code = w.state || su.state;
+  const taxPct = w.taxExempt === 'Sim' ? 0 : (num(w.taxPct) != null ? num(w.taxPct) : salesRate(code, su));
+  const tax = price != null ? price * taxPct / 100 : null;
+  const landed = price != null ? price + ship + tax : null;
+  const out = { price, avg, target, max, landed, tax, taxPct, ship, code, ref: null, refText: '', rec: null, recText: '', stale: false, daysOld: null, saving: 0 };
+  if (w.checked) { out.daysOld = d2n(T) - d2n(w.checked); out.stale = out.daysOld > 14; }
+  if (price == null) { out.refText = 'Sem preço observado'; return out; }
+  if (avg != null && avg > 0) {
+    const pct = (price - avg) / avg * 100; out.pct = pct;
+    out.ref = pct < -5 ? 'below' : pct <= 5 ? 'near' : 'above';
+    out.refText = `${out.ref === 'below' ? 'Abaixo' : out.ref === 'near' ? 'Próximo' : 'Acima'} da referência (${pct > 0 ? '+' : ''}${pct.toFixed(0)}%)`;
+  } else out.refText = 'Sem referência de preço médio (estimativa)';
+  if (target != null && landed <= target) { out.rec = 'buy'; out.recText = 'Comprar: já está no preço-alvo (com imposto/frete).'; }
+  else if (max != null && landed <= max) { out.rec = 'ok'; out.recText = 'Dentro do seu máximo: compre se precisar agora; esperar até o alvo' + (target != null ? ` economizaria ~$${(landed - target).toFixed(2)}` : ' pode sair mais barato') + '.'; }
+  else if (max != null) { out.rec = 'wait'; out.recText = 'Esperar: acima do preço máximo definido.'; }
+  else if (target != null) { out.rec = 'wait'; out.recText = 'Esperar: acima do preço-alvo.'; }
+  else { out.rec = null; out.recText = 'Defina um preço-alvo para receber uma recomendação.'; }
+  if (target != null && !['Comprado', 'Descartado'].includes(w.status)) out.saving = Math.max(0, landed - target);
+  return out;
+}
+function wishTotals(list, T, su) {
+  const active = list.filter(w => !['Comprado', 'Descartado'].includes(w.status));
+  const bought = list.filter(w => w.status === 'Comprado');
+  return { total: sum(active.map(w => { const c = wishCalc(w, T, su); return c.landed != null ? c.landed : 0; })), count: active.length,
+    bought: sum(bought.map(w => num(w.boughtPrice) != null ? num(w.boughtPrice) : (wishCalc(w, T, su).landed || 0))), boughtCount: bought.length,
+    saving: sum(active.map(w => wishCalc(w, T, su).saving)) };
+}
+function wishFromLink(url) {
+  let host = '', name = '';
+  try { const u = new URL(url); host = u.hostname.replace(/^www\./, ''); const seg = u.pathname.split('/').filter(x => x && !/^(dp|p|product|products|ip|s|b|itm|pd|shop)$/i.test(x) && !/^[A-Z0-9]{8,}$/.test(x) && !/^\d+$/.test(x)); name = decodeURIComponent((seg.slice().sort((a, b) => b.length - a.length)[0] || '').replace(/[-_+]+/g, ' ')).replace(/\.(html?|php)$/i, '').trim(); } catch (e) { }
+  return { host, name: name ? name.charAt(0).toUpperCase() + name.slice(1) : '' };
+}
+
+/* trips */
+function tripCalc(t, T) {
+  const items = t.items || [];
+  const planned = sum(items.map(i => num(i.planned)));
+  const byCat = {}; items.forEach(i => { const c = i.category || 'Outros'; byCat[c] = byCat[c] || { planned: 0, actual: 0, paid: 0 }; byCat[c].planned += num(i.planned) || 0; byCat[c].actual += num(i.actual) || 0; byCat[c].paid += num(i.paid) || 0; });
+  const st = s => sum(items.filter(i => i.status === s).map(i => num(i.planned)));
+  const hasScen = items.some(i => num(i.lo) != null || num(i.hi) != null);
+  const trav = Math.max(1, num(t.travelers) || 1);
+  const saved = num(t.saved) || 0;
+  let weeks = null, perWeek = null;
+  if (t.start) { weeks = (d2n(t.start) - d2n(T)) / 7; if (weeks > 0) perWeek = Math.max(0, planned - saved) / weeks; }
+  return { planned, perPerson: planned / trav, travelers: trav, byCat, confirmed: st('Confirmada') + st('Paga'), paidAmt: sum(items.map(i => num(i.paid))), pendingAmt: st('Pendente'), estimate: st('Estimativa'),
+    actual: sum(items.map(i => num(i.actual))), hasActual: items.some(i => num(i.actual) != null),
+    hasScen, econ: sum(items.map(i => num(i.lo) != null ? num(i.lo) : num(i.planned))), conf: sum(items.map(i => num(i.hi) != null ? num(i.hi) : num(i.planned))), weeks, perWeek, saved };
+}
+
+/* banks */
+function bankNet(b) { return (num(b.bonus) || 0) - (num(b.monthlyFee) || 0) * (num(b.months) || 0) - (num(b.annualFee) || 0); }
+function bankDeadline(b, T) {
+  if (!b.openedDate || num(b.days) == null) return null;
+  const date = addDays(b.openedDate, num(b.days)); return { date, left: d2n(date) - d2n(T) };
+}
+function bankPlan(S) {
+  const max = num(S.setup.maxBanks) || 3, B = S.banks;
+  const used = B.filter(b => SLOT_STAGES.includes(b.stage));
+  const bonusOf = b => num(b.bonus) || 0;
+  const received = sum(B.filter(b => b.stage === 'Bônus recebido').map(b => num(b.bonusReceivedAmt) != null ? num(b.bonusReceivedAmt) : bonusOf(b)));
+  const pending = sum(B.filter(b => b.stage === 'Conta aberta' || b.stage === 'Requisitos em andamento').map(bonusOf));
+  const planned = sum(B.filter(b => b.stage === 'Escolhida').map(bonusOf));
+  const free = Math.max(0, max - used.length);
+  const cand = B.filter(b => (!b.stage || b.stage === 'Pesquisando') && b.elig !== ELIG[2] && b.offerStatus !== 'Encerrada').sort((a, b) => bankNet(b) - bankNet(a));
+  const picks = cand.slice(0, free);
+  return { max, used: used.length, free, received, pending, planned, potential: received + pending + planned, picks, suggestedGain: sum(picks.map(bankNet)) };
+}
+
+/* mapa */
+function haversine(a, b) {
+  const R = 3958.8, rad = x => x * Math.PI / 180, dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function parseMapsUrl(s) {
+  s = String(s || ''); let m;
+  try { s = decodeURIComponent(s); } catch (e) { }
+  if ((m = s.match(/@(-?\d{1,3}\.\d+),\s*(-?\d{1,3}\.\d+)/))) return { lat: +m[1], lng: +m[2] };
+  if ((m = s.match(/!3d(-?\d{1,3}\.\d+)!4d(-?\d{1,3}\.\d+)/))) return { lat: +m[1], lng: +m[2] };
+  if ((m = s.match(/[?&](?:q|query|ll|destination|center)=(-?\d{1,3}\.\d+)[, ]\s*(-?\d{1,3}\.\d+)/))) return { lat: +m[1], lng: +m[2] };
+  if ((m = s.trim().match(/^(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/))) return { lat: +m[1], lng: +m[2] };
+  return null;
+}
+const hasPos = p => num(p.lat) != null && num(p.lng) != null && Math.abs(num(p.lat)) <= 90 && Math.abs(num(p.lng)) <= 180;
+function mapCenter(places) {
+  const pos = places.filter(hasPos).map(p => Object.assign({}, p, { lat: num(p.lat), lng: num(p.lng) }));
+  const pick = pos.find(p => p.cat === 'Housing') || pos.find(p => p.cat === 'Resort/Trabalho');
+  if (pick) return { lat: pick.lat, lng: pick.lng, by: pick.cat };
+  if (pos.length) return { lat: sum(pos.map(p => p.lat)) / pos.length, lng: sum(pos.map(p => p.lng)) / pos.length, by: 'média' };
+  return null;
+}
+function project(p, c, R, rpx) { const k = rpx / R, dx = (p.lng - c.lng) * Math.cos(c.lat * Math.PI / 180) * 69.17, dy = (c.lat - p.lat) * 69.0; return { x: dx * k, y: dy * k, miles: Math.hypot(dx, dy) }; }
+
+/* CSV */
+function csvParse(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  text = text.replace(/^﻿/, '');
+  const delim = (text.split('\n')[0].match(/;/g) || []).length > (text.split('\n')[0].match(/,/g) || []).length ? ';' : ',';
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === delim) { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some(x => x.trim() !== '')) rows.push(row); row = []; }
+    else cur += c;
+  }
+  row.push(cur); if (row.some(x => x.trim() !== '')) rows.push(row);
+  return rows;
+}
+const csvCell = v => { v = v == null ? '' : String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+const csvBuild = (head, rows) => [head.join(',')].concat(rows.map(r => r.map(csvCell).join(','))).join('\n');
+
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+const HEAD_ALIAS = { date: 'date', data: 'date', amount: 'amount', valor: 'amount', value: 'amount', merchant: 'merchant', estabelecimento: 'merchant', loja: 'merchant', category: 'category', categoria: 'category', payment: 'payment', pagamento: 'payment', note: 'note', observacao: 'note', obs: 'note' };
+// fmt: 'mdy' (extrato dos EUA, padrão) ou 'dmy'. Data impossível (mês 13, 31/02...) => ''
+function normDate(s, fmt) {
+  s = String(s || '').trim(); let m, y, mo, d;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})$/))) { y = +m[3] + (m[3].length === 2 ? 2000 : 0); [mo, d] = fmt === 'dmy' ? [+m[2], +m[1]] : [+m[1], +m[2]]; }
+  else return '';
+  if (mo < 1 || mo > 12 || d < 1 || d > new Date(Date.UTC(y, mo, 0)).getUTCDate()) return '';
+  return y + '-' + p2(mo) + '-' + p2(d);
+}
+function csvHead(rows) { return rows.length ? rows[0].map(h => HEAD_ALIAS[norm(h)] || null) : []; }
+// prévia: primeira data do arquivo e quantas seriam impossíveis em cada formato
+function csvDateInfo(text) {
+  const rows = csvParse(text || ''), i = csvHead(rows).indexOf('date'); if (i < 0) return null;
+  const ds = rows.slice(1).map(r => (r[i] || '').trim()).filter(Boolean);
+  return { first: ds[0] || '', total: ds.length, invalid: { mdy: ds.filter(x => !normDate(x, 'mdy')).length, dmy: ds.filter(x => !normDate(x, 'dmy')).length } };
+}
+function importExpensesCSV(S, text, fmt = 'mdy') {
+  const rows = csvParse(text); if (rows.length < 2) return { added: 0, skipped: 0, bad: 0, rejected: [], error: 'CSV vazio ou sem linhas de dados.' };
+  const head = csvHead(rows);
+  if (!head.includes('date') || !head.includes('amount')) return { added: 0, skipped: 0, bad: 0, rejected: [], error: 'Cabeçalho precisa ter ao menos: date/data e amount/valor.' };
+  let added = 0, skipped = 0, bad = 0; const rejected = [];
+  rows.slice(1).forEach((r, k) => {
+    const o = {}; head.forEach((h, i) => { if (h) o[h] = (r[i] || '').trim(); });
+    const date = normDate(o.date, fmt), amount = num(o.amount);
+    if (o.date && !date) { rejected.push({ row: k + 1, date: o.date }); return; } // nunca importa data impossível
+    if (!date || amount == null) { bad++; return; }
+    const merchant = o.merchant || '';
+    if (S.expenses.some(e => e.date === date && Math.abs(e.amount - Math.abs(amount)) < 0.005 && (e.merchant || '') === merchant)) { skipped++; return; }
+    let cat = o.category || 'Outros';
+    const found = S.categories.find(c => norm(c) === norm(cat)); if (found) cat = found; else S.categories.push(cat);
+    S.expenses.push({ id: uid(), date, amount: Math.abs(amount), merchant, category: cat, payment: o.payment || '', note: o.note || '' });
+    added++;
+  });
+  return { added, skipped, bad, rejected };
+}
+
+/* JSON merge import */
+const MERGE_KEYS = ['expenses', 'incomes', 'wishlist', 'trips', 'banks', 'places', 'agenda'];
+function mergeImport(S, obj) {
+  const res = {}; if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { error: 'JSON precisa ser um objeto com listas (wishlist, banks, places, expenses, incomes, trips).' };
+  MERGE_KEYS.forEach(k => {
+    if (!Array.isArray(obj[k])) return;
+    let n = 0;
+    obj[k].forEach(it => {
+      if (!it || typeof it !== 'object') return;
+      const rec = Object.assign({}, it); if (!rec.id) rec.id = uid();
+      if (S[k].some(x => x.id === rec.id)) return;
+      if (k === 'places' && rec.sid && S.places.some(p => p.sid === rec.sid)) return;
+      if (k === 'trips') { rec.items = Array.isArray(rec.items) ? rec.items.map(i => Object.assign({ id: uid() }, i)) : []; rec.options = Array.isArray(rec.options) ? rec.options.map(i => Object.assign({ id: uid() }, i)) : []; }
+      if (k === 'expenses') { rec.amount = num(rec.amount) || 0; if (rec.category && !S.categories.includes(rec.category)) S.categories.push(rec.category); }
+      S[k].push(rec); n++;
+    });
+    res[k] = n;
+  });
+  return res;
+}
+
+function buyWish(S, wid, { date, price, payment }) {
+  const w = S.wishlist.find(x => x.id === wid); if (!w) return null;
+  w.status = 'Comprado'; w.boughtPrice = price;
+  let e = w.expenseId ? S.expenses.find(x => x.id === w.expenseId) : null;
+  if (!e) e = S.expenses.find(x => x.wishId === wid);
+  const data = { date, amount: price, merchant: w.store || '', category: 'Compras', payment: payment || '', note: 'Wishlist: ' + w.name, wishId: wid };
+  if (e) Object.assign(e, data); else { e = Object.assign({ id: uid() }, data); S.expenses.push(e); }
+  w.expenseId = e.id; return e;
+}
+function postTripExpenses(S, tid, T) {
+  const t = S.trips.find(x => x.id === tid); if (!t) return 0; let n = 0;
+  (t.items || []).forEach(i => {
+    const a = num(i.actual); if (a == null) return;
+    let e = i.expenseId ? S.expenses.find(x => x.id === i.expenseId) : null;
+    const data = { date: i.actualDate || t.end || t.start || T, amount: a, merchant: i.desc || '', category: 'Viagens', payment: '', note: `Viagem: ${t.dest} (${i.category})`, tripId: tid };
+    if (e) Object.assign(e, data); else { e = Object.assign({ id: uid() }, data); S.expenses.push(e); n++; }
+    i.expenseId = e.id;
+  });
+  return n;
+}
+
+if (typeof module !== 'undefined') module.exports = { defaultState, normalizeState, num, nextPayday, prevPayday, paydaysInRange, incomeCalc, calc, wishCalc, wishTotals, wishFromLink, tripCalc, bankNet, bankPlan, bankDeadline, csvParse, csvBuild, importExpensesCSV, csvDateInfo, normDate, mergeImport, buyWish, postTripExpenses, groupByCat, addDays, d2n, weekStart, uid, STATES, salesRate, stateIncomeRate, taxEstimate, ctxOf, shiftHours, dayBreakdown, weekSummary, rangeHours, genPeriodIncomes, parseMapsUrl, haversine, mapCenter, project, learnedRate, hasPos };
+const LOGO = 'data:image/png;base64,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';
+/* ===== W&T HUB UI ===== */
+let S = defaultState();
+let ui = { tab: 'home', fin: 'resumo', range: 'month', modal: null, toast: '', tripId: null, weekSel: weekStart(todayISO()), mapR: 15, mapHide: {}, pin: null, gv: 'map',
+  ef: { month: 'all', cat: 'all', q: '' }, wf: { status: 'all', cat: 'all', pri: 'all', q: '' }, bf: { type: 'all', stage: 'all' }, pf: { cat: 'all', sort: 'dist', q: '' } };
+let store = { mode: 'local', msg: 'Salvo só neste navegador', uid: null, db: null, dl: null, saving: false, again: false, timer: null, big: false };
+const LS_KEY = 'wthub.v1', LS_KEY_BAD = 'wthub.copia.local-corrompido', LS_KEY_DEV = 'wthub.copia.aparelho', LS_KEY_CLOUD = 'wthub.copia.nuvem';
+const PAL = ['#858BF2', '#C2DCE0', '#5E9FD8', '#A8AEFF', '#6FB7C4', '#D5EAEF', '#4F5BD5', '#9DB8C2', '#7C8DB5', '#B8C4D6', '#5C6B8A', '#8FD0DC'];
+const T0 = () => todayISO();
+
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const brlF = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const fxv = () => num(S.setup.fx);
+const mt = v => (v == null || isNaN(v)) ? '—' : usd.format(v);
+const m = v => { if (v == null || isNaN(v)) return '—'; let h = esc(usd.format(v)); if (S.setup.showBRL && fxv()) h += `<span class="brl">${esc(brlF.format(v * fxv()))}</span>`; return h; };
+const fmtH = h => (Math.round((h || 0) * 10) / 10).toString().replace('.', ',') + 'h';
+const catColor = c => PAL[Math.max(0, S.categories.indexOf(c)) % PAL.length];
+const $ = s => document.querySelector(s);
+const optv = o => typeof o === 'object' ? o : { v: o, l: o };
+const opt = (list, val, blank) => (blank ? `<option value="">${esc(blank)}</option>` : '') + list.map(o => { const { v, l } = optv(o); return `<option value="${esc(v)}"${String(val) === String(v) ? ' selected' : ''}>${esc(l)}</option>`; }).join('');
+const bars = (items, colorFn) => { const mx = Math.max(...items.map(i => i.value), 1); return items.length ? items.map(i => `<div class="bar"><div class="bl" title="${esc(i.label)}">${esc(i.label)}</div><div class="bt"><i style="width:${Math.max(2, i.value / mx * 100)}%;background:${colorFn ? colorFn(i.label) : 'var(--acc)'}"></i></div><div class="bv">${mt(i.value)}</div></div>`).join('') : '<div class="empty">Sem dados no período.</div>'; };
+const link = (u, label) => safeUrl(u) ? `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(label || 'Abrir link')}</a>` : '';
+const badge = (t, c) => `<span class="badge ${c || 'mute'}">${esc(t)}</span>`;
+const kv = pairs => { const f = pairs.filter(p => p[1] !== '' && p[1] != null && p[1] !== false); return f.length ? `<div class="kv">${f.map(p => `<span>${esc(p[0])}</span><span>${esc(p[1])}</span>`).join('')}</div>` : ''; };
+const mapsLink = p => hasPos(p) && !p.address ? `https://www.google.com/maps/search/?api=1&query=${num(p.lat)},${num(p.lng)}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([p.name, p.address, S.setup.city].filter(Boolean).join(', '))}`;
+const otMultTxt = jobs => [...new Set(jobs.map(j => String(num(j.otMult) || 1.5).replace('.', ',') + '×'))].join(' / ');
+const jobName = id => { const j = S.setup.jobs.find(x => x.id === id) || S.setup.jobs[0]; return (j && j.name) || 'Job'; };
+const stateName = c => (stateOf(c) || { n: c }).n;
+
+/* ---------- storage ---------- */
+function commit() { S.at = Date.now(); persist(); render(); }
+// guarda a versão que seria perdida (chave separada + memória) e avisa na tela
+function keepCopy(key, text, t) { let ok = true; try { localStorage.setItem(key, text); } catch (e) { ok = false; } store.notice = { t, text }; return ok; }
+function persist() {
+  if (store.lockLocal) return;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { if (store.mode === 'local') { store.mode = 'none'; store.msg = 'Sem armazenamento neste navegador — use o backup JSON'; } }
+  if (store.db && store.uid) { clearTimeout(store.timer); store.timer = setTimeout(cloudSave, 700); }
+}
+async function cloudSave() {
+  if (store.saving) { store.again = true; return; }
+  store.saving = true;
+  try {
+    const json = JSON.stringify(S);
+    store.big = json.length > 220000;
+    if (json.length > 250000) throw { code: 'too_big' };
+    await store.db.collection('data/users/' + store.uid).doc('hub').set({ json, at: S.at });
+    store.mode = 'cloud'; store.msg = 'Salvo na nuvem (privado, só você)';
+  } catch (e) { store.mode = 'local'; store.msg = e && e.code === 'too_big' ? 'Dados grandes demais para a nuvem — faça backup JSON' : 'Nuvem indisponível — salvo só neste navegador'; }
+  store.saving = false; renderChip();
+  if (store.again) { store.again = false; cloudSave(); }
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
+async function initStore() {
+  let raw = null; try { raw = localStorage.getItem(LS_KEY); } catch (e) { }
+  if (raw) { let l = null; try { l = JSON.parse(raw); } catch (e) { }
+    if (l && l.setup) S = normalizeState(l);
+    else if (!keepCopy(LS_KEY_BAD, raw, 'Os dados salvos neste aparelho estavam corrompidos e não puderam ser abertos. Uma cópia foi guardada; copie o texto e peça ajuda no chat para recuperar.')) store.lockLocal = true; }
+  if (!S.setup.done) ui.tab = 'settings';
+  render();
+  if (typeof claude === 'undefined' || !claude.use) { store.msg = 'Salvo só neste navegador (nuvem indisponível aqui)'; renderChip(); return; }
+  try {
+    const user = await withTimeout(claude.use('user'), 8000), db = await withTimeout(claude.use('db'), 8000);
+    store.dl = await withTimeout(claude.use('downloads'), 5000);
+    if (!user || !db) { store.msg = 'Salvo só neste navegador (entre na sua conta para salvar na nuvem)'; renderChip(); return; }
+    const id = await withTimeout(user.id(), 8000); if (!id) { store.msg = 'Salvo só neste navegador'; renderChip(); return; }
+    store.uid = id; // store.db só depois de ler a nuvem com sucesso (antes disso, nada é gravado nela)
+    const readFail = () => { store.db = null; store.mode = 'local'; store.msg = 'Não consegui ler a nuvem — salvo só neste aparelho'; renderChip(); render(); };
+    let snap = null; try { snap = await withTimeout(db.collection('data/users/' + id).doc('hub').get(), 10000); } catch (e) { }
+    if (!snap) return readFail(); // sem leitura confiável: não grava na nuvem (evita sobrescrever)
+    if (snap.exists) {
+      const d = snap.data() || {}; let r = null; try { r = JSON.parse(d.json); } catch (e) { }
+      if (!r || !r.setup) { keepCopy(LS_KEY_CLOUD, String(d.json || ''), 'Os dados da nuvem não puderam ser lidos. Uma cópia foi guardada neste aparelho; a nuvem não será alterada nesta sessão.'); return readFail(); }
+      store.db = db; const local = JSON.stringify(S), differ = S.at && JSON.stringify(normalizeState(r)) !== local;
+      if ((d.at || 0) > (S.at || 0)) {
+        if (differ) keepCopy(LS_KEY_DEV, local, 'A nuvem tinha uma versão mais nova (de outro aparelho) e ela foi aberta. A versão que estava neste aparelho foi guardada como cópia.');
+        S = normalizeState(r); try { if (!store.lockLocal) localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { }
+      } else if ((S.at || 0) > (d.at || 0)) {
+        if (differ) keepCopy(LS_KEY_CLOUD, d.json, 'Este aparelho tinha uma versão mais nova e ela foi enviada para a nuvem. A versão anterior da nuvem foi guardada como cópia.');
+        cloudSave();
+      }
+      store.mode = 'cloud'; store.msg = 'Nuvem conectada (privado, só você)';
+    } else { store.db = db; store.mode = 'cloud'; store.msg = 'Nuvem conectada (privado, só você)'; if (S.at) cloudSave(); }
+    if (S.setup.done && ui.tab === 'settings' && !ui.touched) ui.tab = 'home';
+    render();
+  } catch (e) { store.db = null; store.mode = 'local'; store.msg = 'Salvo só neste navegador (nuvem indisponível)'; renderChip(); }
+}
+const FMT_L = { mdy: 'mês/dia/ano', dmy: 'dia/mês/ano' };
+const longDate = iso => new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
+function csvPreview() {
+  const el = $('#csvprev'); if (!el) return; const fmt = $('#csvfmt').value, other = fmt === 'mdy' ? 'dmy' : 'mdy';
+  const info = csvDateInfo(ui.csvSrc || $('#csvtext').value);
+  if (!info || !info.total) { el.textContent = 'Cole ou escolha o arquivo para ver a primeira data.'; return; }
+  const d = normDate(info.first, fmt), n = info.invalid[fmt], no = info.invalid[other];
+  el.innerHTML = esc(`Primeira data: ${info.first} → ${d ? longDate(d) : 'impossível neste formato'}.`) + (n ? `<br><b>${n} de ${info.total} data(s) impossível(is) neste formato: essas linhas não serão importadas.</b>` : '') + (no < n ? `<br>No formato ${FMT_L[other]} seriam ${no}: talvez seja esse o formato do arquivo.` : '');
+}
+function renderChip() { const c = $('#chip'); if (c) c.textContent = store.msg; }
+async function deliver(filename, text) {
+  if (store.dl) { try { await store.dl.save({ filename, data: text }); toast('Arquivo pronto'); return; } catch (e) { if (e && e.code === 'declined') return; } }
+  ui.modal = { kind: 'export', filename, text }; render();
+}
+function toast(t) { ui.toast = t; render(); clearTimeout(toast.t); toast.t = setTimeout(() => { ui.toast = ''; render(); }, 2800); }
+
+/* ---------- entities / forms ---------- */
+const jobOpts = () => S.setup.jobs.map(j => ({ v: j.id, l: j.name || 'Job' }));
+const ENT = {
+  expense: { title: 'Despesa', fields: () => [
+    { k: 'date', l: 'Data', t: 'date', req: 1, half: 1 }, { k: 'amount', l: 'Valor (US$)', t: 'num', req: 1, half: 1 },
+    { k: 'merchant', l: 'Estabelecimento', t: 'text' },
+    { k: 'category', l: 'Categoria', t: 'select', o: S.categories, half: 1 }, { k: 'payment', l: 'Pagamento', t: 'select', o: PAY_METHODS, blank: '—', half: 1 },
+    { k: 'note', l: 'Observação (opcional)', t: 'text', adv: 1 }], def: () => ({ date: T0(), category: S.categories[0] }) },
+  income: { title: 'Pagamento', fields: () => [
+    { k: 'status', l: 'Status', t: 'select', o: [{ v: 'estimado', l: 'Estimado (previsão)' }, { v: 'confirmado', l: 'Recebido (já caiu na conta)' }], req: 1 },
+    ...(S.setup.jobs.length > 1 ? [{ k: 'jobId', l: 'Job', t: 'select', o: jobOpts() }] : []),
+    { k: 'date', l: 'Data do pagamento', t: 'date', req: 1 },
+    { k: 'hours', l: 'Horas normais', t: 'num', half: 1 }, { k: 'otHours', l: `Horas extras (>40h/sem, ${otMultTxt(S.setup.jobs)})`, t: 'num', half: 1 },
+    { k: 'tips', l: 'Tips (US$)', t: 'num', half: 1 }, { k: 'gross', l: 'Gross pay (vazio = calcular)', t: 'num', half: 1 },
+    { k: 'net', l: 'Valor líquido recebido (US$)', t: 'num', help: 'Se já recebeu: o valor que caiu na conta. Se é previsão: deixe vazio, os impostos saem automático pelo seu estado.' },
+    { k: 'deductions', l: 'Descontos (opcional)', t: 'num', half: 1, adv: 1 }, { k: 'rate', l: 'Salário/hora (se diferente)', t: 'num', half: 1, adv: 1 },
+    { k: 'periodStart', l: 'Início do período', t: 'date', half: 1, adv: 1 }, { k: 'periodEnd', l: 'Fim do período', t: 'date', half: 1, adv: 1 }, { k: 'note', l: 'Observação', t: 'text', adv: 1 }],
+    def: () => ({ status: 'estimado', date: T0(), jobId: S.setup.jobs[0].id }) },
+  job: { title: 'Job', fields: () => [
+    { k: 'name', l: 'Empregador', t: 'text', req: 1 }, { k: 'role', l: 'Função', t: 'text', half: 1 }, { k: 'rate', l: 'Salário/hora (US$)', t: 'num', req: 1, half: 1 },
+    { k: 'otThreshold', l: 'Hora extra a partir de (h/semana)', t: 'num', half: 1 }, { k: 'otMult', l: 'Multiplicador da hora extra', t: 'num', half: 1 }], def: () => ({ otThreshold: 40, otMult: 1.5 }) },
+  shift: { title: 'Turno', tag: 'shift', fields: () => [
+    { k: 'date', l: 'Dia', t: 'date', req: 1 },
+    ...(S.setup.jobs.length > 1 ? [{ k: 'jobId', l: 'Job', t: 'select', o: jobOpts() }] : []),
+    { k: 'start', l: 'Entrada', t: 'time', req: 1, half: 1 }, { k: 'end', l: 'Saída', t: 'time', req: 1, half: 1 },
+    { k: 'brk', l: 'Intervalo não pago (min)', t: 'num', half: 1 }, { k: 'status', l: 'Situação', t: 'select', o: ['Planejado', 'Feito'], half: 1 }, { k: 'note', l: 'Observação', t: 'text', adv: 1 }],
+    def: () => ({ date: T0(), status: 'Planejado', jobId: S.setup.jobs[0].id, brk: 0 }) },
+  off: { title: 'Day off', tag: 'off', fields: () => [{ k: 'date', l: 'Dia', t: 'date', req: 1 }, { k: 'note', l: 'Observação', t: 'text' }], def: () => ({ date: T0() }) },
+  wish: { title: 'Item da wishlist', fields: () => [
+    { k: 'url', l: 'Link do produto (https://…)', t: 'text' }, { k: 'name', l: 'Produto', t: 'text' },
+    { k: 'price', l: 'Preço atual (US$)', t: 'num', half: 1 }, { k: 'target', l: 'Preço-alvo (c/ imposto)', t: 'num', half: 1 },
+    { k: 'state', l: 'Estado da compra (imposto automático)', t: 'select', o: STATE_OPTS },
+    { k: 'brand', l: 'Marca / modelo', t: 'text', half: 1, adv: 1 }, { k: 'category', l: 'Categoria', t: 'text', half: 1, adv: 1, list: ['Eletrônicos', 'Roupas', 'Calçados', 'Beleza', 'Casa', 'Outdoor', 'Outros'] },
+    { k: 'store', l: 'Loja', t: 'text', half: 1, adv: 1 }, { k: 'priority', l: 'Prioridade', t: 'select', o: PRIORITY, half: 1, adv: 1 },
+    { k: 'status', l: 'Status', t: 'select', o: WISH_STATUS, half: 1, adv: 1 }, { k: 'max', l: 'Preço máximo', t: 'num', half: 1, adv: 1 },
+    { k: 'avg', l: 'Preço médio de referência', t: 'num', half: 1, adv: 1 }, { k: 'shipping', l: 'Frete (se houver)', t: 'num', half: 1, adv: 1 },
+    { k: 'taxExempt', l: 'Isento de imposto?', t: 'select', o: ['Não', 'Sim'], half: 1, adv: 1 }, { k: 'checked', l: 'Data da consulta', t: 'date', half: 1, adv: 1 },
+    { k: 'source', l: 'Fonte do preço', t: 'text', adv: 1 }, { k: 'notes', l: 'Notas / cupons', t: 'textarea', adv: 1 }],
+    def: () => ({ status: 'Quero comprar', priority: 'Média', state: S.setup.state, taxExempt: 'Não' }) },
+  trip: { title: 'Viagem', fields: () => [
+    { k: 'dest', l: 'Destino', t: 'text', req: 1 }, { k: 'origin', l: 'Saída de', t: 'text', half: 1 }, { k: 'travelers', l: 'Viajantes', t: 'num', half: 1 },
+    { k: 'dayTrip', l: 'Tipo de viagem', t: 'select', o: [{ v: 'Não', l: 'Com hospedagem' }, { v: 'Sim', l: 'Bate e volta (sem hotel)' }] },
+    { k: 'start', l: 'Ida', t: 'date', half: 1 }, { k: 'end', l: 'Volta (bate e volta = mesmo dia)', t: 'date', half: 1 }, { k: 'foodDay', l: 'Alimentação: dinheiro por pessoa/dia (US$)', t: 'num' },
+    { k: 'saved', l: 'Já guardado p/ esta viagem (US$)', t: 'num' }, { k: 'notes', l: 'Notas', t: 'textarea', adv: 1 }], def: () => ({ travelers: 1, origin: S.setup.city, dayTrip: 'Não' }) },
+  tripitem: { title: 'Item do orçamento', fields: () => [
+    { k: 'category', l: 'Categoria', t: 'select', o: TRIP_CATS, half: 1 }, { k: 'status', l: 'Situação', t: 'select', o: TRIP_STATUS, half: 1 },
+    { k: 'desc', l: 'Descrição', t: 'text', req: 1 }, { k: 'planned', l: 'Previsto (intermediário)', t: 'num', half: 1 }, { k: 'paid', l: 'Já pago', t: 'num', half: 1 },
+    { k: 'lo', l: 'Cenário econômico', t: 'num', half: 1, adv: 1 }, { k: 'hi', l: 'Cenário confortável', t: 'num', half: 1, adv: 1 },
+    { k: 'actual', l: 'Gasto real (após a viagem)', t: 'num', half: 1, adv: 1 }, { k: 'actualDate', l: 'Data do gasto real', t: 'date', half: 1, adv: 1 },
+    { k: 'url', l: 'Link', t: 'text', adv: 1 }, { k: 'source', l: 'Fonte / data da consulta', t: 'text', adv: 1 }], def: () => ({ category: TRIP_CATS[0], status: 'Estimativa' }) },
+  option: { title: 'Opção pesquisada', fields: () => [
+    { k: 'type', l: 'Tipo', t: 'select', o: ['Ônibus', 'Trem', 'Avião', 'Carro', 'Hospedagem', 'Atividade'], half: 1 }, { k: 'name', l: 'Nome / operadora', t: 'text', req: 1, half: 1 },
+    { k: 'price', l: 'Preço (US$)', t: 'num', half: 1 }, { k: 'duration', l: 'Duração', t: 'text', half: 1 },
+    { k: 'place', l: 'Localização / embarque', t: 'text', adv: 1 }, { k: 'safety', l: 'Segurança / observações', t: 'text', adv: 1 },
+    { k: 'url', l: 'Link oficial', t: 'text', adv: 1 }, { k: 'source', l: 'Fonte', t: 'text', half: 1, adv: 1 }, { k: 'checked', l: 'Data da consulta', t: 'date', half: 1, adv: 1 }], def: () => ({ type: 'Ônibus', checked: T0() }) },
+  bank: { title: 'Banco / cartão', fields: () => [
+    { k: 'name', l: 'Instituição / produto', t: 'text', req: 1 }, { k: 'type', l: 'Tipo', t: 'select', o: BANK_TYPES, half: 1 }, { k: 'bonus', l: 'Bônus (US$)', t: 'num', half: 1 },
+    { k: 'stage', l: 'Situação', t: 'select', o: BANK_STAGES },
+    { k: 'req', l: 'Requisitos do bônus', t: 'textarea', adv: 1 }, { k: 'minDeposit', l: 'Direct deposit / depósito mín.', t: 'num', half: 1, adv: 1 },
+    { k: 'minSpend', l: 'Gasto mínimo (cartão)', t: 'num', half: 1, adv: 1 }, { k: 'days', l: 'Prazo (dias após abrir)', t: 'num', half: 1, adv: 1 }, { k: 'openedDate', l: 'Data de abertura', t: 'date', half: 1, adv: 1 },
+    { k: 'monthlyFee', l: 'Taxa mensal (US$)', t: 'num', half: 1, adv: 1 }, { k: 'months', l: 'Meses com a conta', t: 'num', half: 1, adv: 1 },
+    { k: 'annualFee', l: 'Anuidade (US$)', t: 'num', half: 1, adv: 1 }, { k: 'minBalance', l: 'Saldo mínimo', t: 'num', half: 1, adv: 1 },
+    { k: 'feeWaiver', l: 'Como isentar taxas', t: 'text', adv: 1 }, { k: 'docs', l: 'Documentos (SSN/ITIN? endereço? histórico?)', t: 'textarea', adv: 1 },
+    { k: 'elig', l: 'Elegibilidade J-1', t: 'select', o: ELIG, adv: 1 }, { k: 'offerStatus', l: 'Oferta', t: 'select', o: OFFER_STATUS, adv: 1 },
+    { k: 'local', l: 'Disponibilidade local / agência', t: 'text', adv: 1 }, { k: 'url', l: 'Link oficial', t: 'text', adv: 1 }, { k: 'checked', l: 'Data da consulta', t: 'date', adv: 1 }, { k: 'notes', l: 'Notas', t: 'textarea', adv: 1 }],
+    def: () => ({ type: BANK_TYPES[0], stage: 'Pesquisando', offerStatus: 'Não confirmada', elig: 'Confirmar com o banco' }) },
+  place: { title: 'Local', fields: () => [
+    { k: 'cat', l: 'Tipo', t: 'select', o: PLACE_CATS }, { k: 'name', l: 'Nome', t: 'text', req: 1 },
+    { k: 'mapsUrl', l: 'Cole o link do Google Maps (preenche lat/lng)', t: 'text', help: 'Abra o local no Maps, copie o link completo da barra de endereço (links curtos maps.app.goo.gl não trazem coordenadas).' },
+    { k: 'lat', l: 'Latitude', t: 'num', half: 1 }, { k: 'lng', l: 'Longitude', t: 'num', half: 1 },
+    { k: 'address', l: 'Endereço', t: 'text', adv: 1 }, { k: 'hours', l: 'Horários', t: 'text', adv: 1 }, { k: 'worth', l: 'Vale a visita?', t: 'select', o: WORTH, half: 1, adv: 1 }, { k: 'cost', l: 'Custo (US$)', t: 'num', half: 1, adv: 1 },
+    { k: 'costNote', l: 'Obs. de preço', t: 'text', adv: 1 }, { k: 'loyalty', l: 'Fidelidade / cupons / como ativar', t: 'textarea', adv: 1 },
+    { k: 'diff', l: 'Trilha: dificuldade', t: 'select', o: DIFF, half: 1, adv: 1 }, { k: 'dur', l: 'Trilha: duração', t: 'text', half: 1, adv: 1 },
+    { k: 'alerts', l: 'Alertas / sazonalidade', t: 'text', adv: 1 }, { k: 'url', l: 'Link oficial', t: 'text', adv: 1 }, { k: 'checked', l: 'Data da verificação', t: 'date', adv: 1 }, { k: 'notes', l: 'Notas', t: 'textarea', adv: 1 }],
+    def: () => ({ cat: 'Lazer', worth: 'Vale a pena', diff: '—' }) },
+  fixed: { title: 'Gasto fixo mensal', fields: () => [{ k: 'name', l: 'Nome (ex.: aluguel)', t: 'text', req: 1 }, { k: 'amount', l: 'Valor mensal (US$)', t: 'num', req: 1 }], def: () => ({}) },
+  cat: { title: 'Renomear categoria', fields: () => [{ k: 'name', l: 'Nome', t: 'text', req: 1 }], def: () => ({}) },
+  buy: { title: 'Marcar como comprado', fields: () => [{ k: 'date', l: 'Data da compra', t: 'date', req: 1, half: 1 }, { k: 'price', l: 'Valor pago (US$)', t: 'num', req: 1, half: 1 }, { k: 'payment', l: 'Forma de pagamento', t: 'select', o: PAY_METHODS, blank: '—' }], def: () => ({ date: T0() }) }
+};
+function coll(ent, parent) {
+  switch (ent) {
+    case 'expense': return S.expenses; case 'income': return S.incomes; case 'wish': return S.wishlist; case 'trip': return S.trips; case 'bank': return S.banks; case 'place': return S.places; case 'fixed': return S.setup.fixed;
+    case 'job': return S.setup.jobs; case 'shift': case 'off': return S.agenda;
+    case 'tripitem': { const t = S.trips.find(x => x.id === parent); return t.items = t.items || []; }
+    case 'option': { const t = S.trips.find(x => x.id === parent); return t.options = t.options || []; }
+  } return [];
+}
+function fieldHTML(f, val) {
+  const v = val == null ? '' : val, n = 'f_' + f.k;
+  let c;
+  if (f.t === 'select') c = `<select name="${f.k}" id="${n}"${f.req ? ' required' : ''}>${opt(f.o, v, f.blank)}</select>`;
+  else if (f.t === 'textarea') c = `<textarea name="${f.k}" id="${n}">${esc(v)}</textarea>`;
+  else c = `<input name="${f.k}" id="${n}" type="${f.t === 'date' ? 'date' : f.t === 'time' ? 'time' : 'text'}"${f.t === 'num' ? ' inputmode="decimal"' : ''} value="${esc(v)}"${f.req ? ' required' : ''}${f.ph ? ` placeholder="${esc(f.ph)}"` : ''}${f.list ? ` list="dl_${f.k}"` : ''}>${f.list ? `<datalist id="dl_${f.k}">${f.list.map(x => `<option value="${esc(x)}">`).join('')}</datalist>` : ''}`;
+  return `<label class="f${f.half ? ' half' : ''}">${esc(f.l)}${c}${f.help ? `<span class="note">${esc(f.help)}</span>` : ''}</label>`;
+}
+function formBody(fields, vals) {
+  const main = fields.filter(f => !f.adv), adv = fields.filter(f => f.adv);
+  const open = adv.some(f => vals[f.k] != null && vals[f.k] !== '' && !['status', 'taxExempt', 'priority', 'diff', 'worth', 'elig', 'offerStatus'].includes(f.k) && vals.id);
+  return main.map(f => fieldHTML(f, vals[f.k])).join('') + (adv.length ? `<details class="adv"${open ? ' open' : ''}><summary>Mais detalhes (opcional)</summary><div class="fg">${adv.map(f => fieldHTML(f, vals[f.k])).join('')}</div></details>` : '');
+}
+function openEnt(ent, id, parent, extra) {
+  const E = ENT[ent]; let vals;
+  if (id && ent !== 'cat' && ent !== 'buy') vals = Object.assign({}, coll(ent, parent).find(x => x.id === id));
+  else if (ent === 'cat') vals = { name: id };
+  else vals = Object.assign(E.def(), extra || {});
+  ui.modal = { kind: 'ent', ent, id, parent, vals }; render();
+}
+function saveEnt(form) {
+  const { ent, id, parent } = ui.modal, E = ENT[ent], fd = new FormData(form), data = {};
+  E.fields().forEach(f => { let v = fd.get(f.k); v = v == null ? '' : String(v).trim(); data[f.k] = f.t === 'num' ? num(v) : v; });
+  if (ent === 'cat') {
+    const nn = data.name, old = id; if (!nn) return;
+    if (nn !== old && S.categories.includes(nn)) { toast('Já existe categoria com esse nome'); return; }
+    S.categories = S.categories.map(c => c === old ? nn : c); S.expenses.forEach(e => { if (e.category === old) e.category = nn; });
+    if (S.setup.catBudgets[old] != null) { S.setup.catBudgets[nn] = S.setup.catBudgets[old]; delete S.setup.catBudgets[old]; }
+  } else if (ent === 'buy') {
+    buyWish(S, id, { date: data.date, price: data.price, payment: data.payment }); toast('Despesa lançada em Compras (sem duplicar)');
+  } else {
+    if (ent === 'income' && data.status === 'confirmado' && data.net == null) { ui.modal.vals = Object.assign({}, ui.modal.vals, data); toast('Pagamento recebido: informe o valor líquido (o que caiu na conta).'); return; }
+    if (ent === 'shift' && data.start && data.start === data.end) { ui.modal.vals = Object.assign({}, ui.modal.vals, data); toast('Entrada e saída iguais: confira o horário (um turno não pode ter 24h).'); return; }
+    if (ent === 'expense') data.amount = Math.abs(data.amount || 0);
+    if (E.tag) data.type = E.tag;
+    if ((ent === 'shift' || ent === 'income') && !data.jobId) data.jobId = S.setup.jobs[0].id;
+    if (ent === 'income') { const j = S.setup.jobs.find(x => x.id === data.jobId) || S.setup.jobs[0]; data.employer = j.name; data.role = j.role; }
+    if (ent === 'job') { data.otThreshold = data.otThreshold || 40; data.otMult = data.otMult || 1.5; }
+    if (ent === 'wish') { const f = data.url ? wishFromLink(data.url) : { host: '', name: '' }; if (!data.name) data.name = f.name || f.host || 'Produto'; if (!data.store && f.host) data.store = f.host; if (data.url && !safeUrl(data.url)) { toast('O link precisa começar com https://'); return; } if (data.price != null && !data.checked) data.checked = T0(); }
+    if (ent === 'place') {
+      if (data.mapsUrl && (data.lat == null || data.lng == null)) { const p = parseMapsUrl(data.mapsUrl); if (p) { data.lat = p.lat; data.lng = p.lng; } else toast('Não achei coordenadas nesse link — preencha lat/lng ou me peça no chat'); }
+      delete data.mapsUrl; if (data.lat != null && data.lng != null) delete data.approx;
+    }
+    if (id) Object.assign(coll(ent, parent).find(x => x.id === id), data);
+    else { const rec = Object.assign({ id: uid() }, data); if (ent === 'trip') { rec.items = []; rec.options = []; } coll(ent, parent).push(rec); }
+  }
+  ui.modal = null; commit();
+}
+function askDelete(ent, id, parent, label) { ui.modal = { kind: 'confirm', ent, id, parent, label }; render(); }
+function doDelete() {
+  const { ent, id, parent } = ui.modal;
+  if (ent === 'cat') { if (S.expenses.some(e => e.category === id)) { ui.modal = null; toast('Categoria em uso: mova as despesas antes'); return; } S.categories = S.categories.filter(c => c !== id); delete S.setup.catBudgets[id]; }
+  else if (ent === 'job') { if (S.setup.jobs.length < 2) { ui.modal = null; toast('Precisa ficar ao menos um job'); return; } S.setup.jobs = S.setup.jobs.filter(j => j.id !== id); S.agenda.forEach(a => { if (a.jobId === id) a.jobId = S.setup.jobs[0].id; }); }
+  else if (ent === 'all') { S = defaultState(); ui.tab = 'settings'; }
+  else {
+    const arr = coll(ent === 'off' ? 'shift' : ent, parent), i = arr.findIndex(x => x.id === id); if (i > -1) arr.splice(i, 1);
+    if (ent === 'expense') { S.wishlist.forEach(w => { if (w.expenseId === id) delete w.expenseId; }); S.trips.forEach(t => (t.items || []).forEach(it => { if (it.expenseId === id) delete it.expenseId; })); }
+    if (ent === 'trip') ui.tripId = null;
+    if (ent === 'place' && ui.pin === id) ui.pin = null;
+  }
+  ui.modal = null; commit();
+}
+
+/* ---------- pedidos de pesquisa ---------- */
+const SCHEMA_HINT = {
+  wishlist: 'wishlist:[{name,url,store,price,avg,target,max,shipping,state(UF),checked(YYYY-MM-DD),priority,status,source,notes}]',
+  banks: 'banks:[{name,type,stage,bonus,minDeposit,minSpend,days,monthlyFee,months,annualFee,minBalance,feeWaiver,req,docs,elig,offerStatus,local,url,checked(YYYY-MM-DD),notes}]',
+  places: 'places:[{sid,cat,name,address,lat,lng,hours,cost,costNote,loyalty,diff,dur,alerts,worth,url,checked(YYYY-MM-DD),notes}]',
+  trips: 'trips:[{dest,origin,start,end,travelers,saved,notes,items:[{category,status,desc,planned,lo,hi,paid,url,source}],options:[{type,name,price,duration,place,safety,url,source,checked}]}]'
+};
+function prompt(kind, ctx) {
+  ctx = ctx || {}; const city = S.setup.city || 'minha cidade', tail = k => `\n\nPesquise na web agora, priorize fontes oficiais, informe a data da consulta e os links. No fim, envie um bloco JSON para eu importar no W&T HUB, no formato: { ${SCHEMA_HINT[k]} }. Use só dados verificados; deixe em branco o que não achar.`;
+  if (kind === 'wish') return `Verifique o preço atual e promoções/cupons deste produto${ctx.url ? ': ' + ctx.url : ' — ' + ctx.name}. Compare com outras lojas confiáveis dos EUA, considere frete, e diga se o preço está abaixo/próximo/acima da média e se devo comprar ou esperar. Compra no estado ${ctx.state || S.setup.state}. Meu preço-alvo: ${ctx.target || 'não definido'}; máximo: ${ctx.max || 'não definido'}.` + tail('wishlist');
+  if (kind === 'bank') return `Pesquise bancos, credit unions e cartões nos EUA com ofertas ativas hoje para participantes de Work & Travel (J-1), perto de ${city}. Quero maximizar bônus, com no máximo ${bankPlan(S).max} contas. Compare bônus de abertura, direct deposit, sign-up bonus, exigência de SSN/ITIN, endereço americano, histórico de crédito, taxas mensais, saldo mínimo, agências próximas e prazos. Classifique a elegibilidade como "Regras publicadas compatíveis", "Confirmar com o banco" ou "Não compatível". Não incentive gastos desnecessários nem vários pedidos de cartão.` + tail('banks');
+  if (kind === 'place') return `Pesquise ${ctx.what} em ${city}: confirme que existem e estão abertos, com endereço, latitude/longitude, horários, preço e link oficial. Diga o que realmente vale a visita. Não invente endereços, coordenadas ou horários.` + tail('places');
+  if (kind === 'trip') return `Pesquise como ir de ${ctx.origin || city} para ${ctx.dest}${ctx.start ? ' em ' + fmtDate(ctx.start) : ''} para ${ctx.travelers || 1} pessoa(s): ônibus, trem, avião, carro, hospedagem e atividades. Compare custo, localização, segurança e deslocamento, com fontes e links.` + tail('trips');
+  return '';
+}
+const askBtn = (text, label) => `<button class="btn s" data-a="copy" data-text="${esc(text)}">${esc(label || 'Copiar pedido p/ Claude')}</button>`;
+
+/* ---------- views ---------- */
+function viewHome() {
+  const T = T0(), r = calc(S, T), bp = bankPlan(S);
+  if (!S.setup.done) return `<div class="card"><h2>Bem-vindo ao W&T HUB</h2><p>Comece pela configuração: cidade, estado, empregador, salário/hora, pagamento, orçamento e meta. Só o que você informar entra nos cálculos.</p><button class="btn p" data-a="tab" data-t="settings">Configurar agora</button></div>`;
+  const ctx = ctxOf(S);
+  const moves = [].concat(S.expenses.filter(e => e.date <= T).map(e => ({ d: e.date, t: e.merchant || e.category, s: e.category, a: -e.amount })),
+    S.incomes.filter(i => i.status === 'confirmado' && i.date <= T).map(i => ({ d: i.date, t: i.employer || 'Pagamento', s: 'Recebido (confirmado)', a: incomeCalc(i, ctx).net, pend: incomeCalc(i, ctx).missingNet }))).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 6);
+  const trips = S.trips.filter(t => t.start && t.start >= T).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 3);
+  const np = r.nextPay, today = S.agenda.filter(a => a.date === T);
+  return `<div class="card hero"><div class="l">Saldo registrado (real)</div><div class="v">${m(r.balance)}</div>
+    <div class="s">${r.hasOpening ? 'Saldo inicial + recebido confirmado − gastos' : 'Sem saldo inicial informado: considera só o que foi lançado'}${r.pendingNet ? ` · Previsto, não disponível: +${mt(r.pendingNet)}` : ''}</div></div>
+  ${r.alerts.map(a => `<div class="alert ${a.lvl}">${esc(a.t)}</div>`).join('')}
+  <div class="grid" style="margin-top:10px">
+    <div class="card"><div class="k">Total recebido (confirmado)</div><div class="v">${m(r.received)}</div><div class="sub">Este mês: ${mt(r.receivedMonth)}</div></div>
+    <div class="card"><div class="k">Gasto no mês</div><div class="v">${m(r.spentMonth)}</div><div class="sub">${r.monthBudget ? `de ${mt(r.monthBudget)} (${Math.round(r.spentMonth / r.monthBudget * 100)}%)` : 'Sem orçamento definido'}</div></div>
+    <div class="card"><div class="k">Próximo salário <span class="est">(previsto)</span></div><div class="v">${r.next ? fmtDate(r.next) : '—'}</div><div class="sub">${r.next ? `em ${r.daysToNext} dia(s)` : ''}${np ? ` · líquido est. ${mt(np.net)}` : ''}</div></div>
+    <div class="card"><div class="k">Horas na semana</div><div class="v">${fmtH(r.week.hours)}</div><div class="sub">${r.week.ot > 0 ? `inclui ${fmtH(r.week.ot)} extra (${otMultTxt(r.week.byJob.filter(x => x.ot > 0).map(x => x.job))})` : 'até 40h/sem pagas no normal'}</div></div>
+    <div class="card"><div class="k">Hoje</div><div class="v" style="font-size:16px">${today.some(a => a.type === 'off') ? 'Day off' : today.filter(a => a.type !== 'off').map(a => `${a.start}–${a.end}`).join(', ') || '—'}</div><div class="sub"><a href="#" data-a="tab" data-t="work">abrir agenda</a></div></div>
+  </div>
+  <div class="card"><h2>Meta de economia</h2>${r.goal ? `<div class="prog"><i style="width:${Math.min(100, r.goalPct * 100)}%"></i></div><div class="sub">${mt(Math.max(0, r.balance))} de ${mt(r.goal)} (${Math.round(r.goalPct * 100)}%)${r.perWeek != null ? ` · guardar ~${mt(r.perWeek)}/semana até ${fmtDate(S.setup.goalDate)}` : ''}</div>` : '<div class="empty">Defina sua meta em Ajustes.</div>'}</div>
+  ${S.banks.length ? `<div class="card"><h2>Bônus de bancos</h2><div class="pbar">${Array.from({ length: bp.max }, (_, i) => `<i class="${i < bp.used ? 'on' : ''}"></i>`).join('')}</div><div class="sub">${bp.used}/${bp.max} contas · recebido ${mt(bp.received)} · em andamento ${mt(bp.pending)} · planejado ${mt(bp.planned)}</div></div>` : ''}
+  ${r.projectedBalance != null ? `<div class="card"><h2>Previsão até o próximo pagamento ${badge('estimativa', 'info')}</h2><div class="v">${m(r.projectedBalance)}</div><div class="sub">Saldo atual − gasto médio diário (${mt(r.avgDaily)}/dia, últimos 30 dias) × ${r.daysToNext} dia(s). Não inclui salário futuro.</div></div>` : ''}
+  <div class="card"><h2>Gastos do mês por categoria</h2>${bars(r.byCatMonth, catColor)}</div>
+  <div class="card"><h2>Últimas movimentações</h2>${moves.length ? moves.map(x => `<div class="row"><div class="main"><div class="t">${esc(x.t)}</div><div class="sub">${fmtDate(x.d)} · ${esc(x.s)}</div></div><div class="amt ${x.a > 0 ? 'pos' : ''}">${x.pend ? '<span class="sub">líquido pendente</span>' : (x.a > 0 ? '+' : '−') + m(Math.abs(x.a))}</div></div>`).join('') : '<div class="empty">Nenhuma movimentação lançada ainda.</div>'}
+    <div class="acts"><button class="btn p" data-a="add" data-e="expense">+ Despesa</button><button class="btn" data-a="add" data-e="income">+ Pagamento</button></div></div>
+  <div class="card"><h2>Próximas viagens e compromissos</h2>${r.next ? `<div class="row"><div class="main"><div class="t">Pagamento previsto</div><div class="sub">${fmtDate(r.next)}</div></div>${badge('previsto', 'info')}</div>` : ''}
+    ${trips.map(t => { const c = tripCalc(t, T); return `<div class="row"><div class="main"><div class="t">${esc(t.dest)}</div><div class="sub">${fmtDate(t.start)}${t.end ? ' → ' + fmtDate(t.end) : ''} · ${c.travelers} pessoa(s)</div></div><div class="amt">${m(c.planned)}</div></div>`; }).join('')}
+    ${!r.next && !trips.length ? '<div class="empty">Nada agendado.</div>' : ''}</div>`;
+}
+
+function viewWork() {
+  const T = T0(), r = calc(S, T), jobs = S.setup.jobs, multi = jobs.length > 1, ym = ui.calMonth || T.slice(0, 7);
+  const first = ym + '-01', y = +ym.slice(0, 4), mo = +ym.slice(5, 7), last = addDays(first, new Date(Date.UTC(y, mo, 0)).getUTCDate() - 1);
+  const monthName = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'][mo - 1] + ' ' + y;
+  let ws = weekStart(first), rows = '', mHours = 0, mOT = 0, mOff = 0, mDays = 0, mPlan = 0;
+  while (ws <= last) {
+    const days = dayBreakdown(S, ws), wk = weekSummary(S, ws);
+    rows += '<div class="cal-row">' + days.map(d => {
+      const inM = d.date >= first && d.date <= last, off = d.off.length > 0, worked = d.hours > 0, plan = !worked && !off && d.planned.length > 0, late = plan && d.date < T, isT = d.date === T;
+      if (inM) { mHours += d.hours; if (worked) mDays++; if (off) mOff++; if (plan) mPlan++; }
+      return `<button class="cal-d${inM ? '' : ' out'}${isT ? ' today' : ''}${off ? ' off' : ''}${worked ? ' work' : ''}${plan ? ' plan' : ''}" data-a="day" data-date="${d.date}"><span class="n">${+d.date.slice(8)}</span><span class="h">${worked ? fmtH(d.hours) : off ? 'off' : late ? 'lançar' : plan ? 'plano' : ''}</span></button>`;
+    }).join('') + `<div class="cal-w"><b>${fmtH(wk.hours)}</b>${wk.ot > 0 ? `<span>${fmtH(wk.ot)} extra</span>` : ''}</div></div>`;
+    if (wk.ot > 0) { const inRange = days.some(d => d.date >= first && d.date <= last); if (inRange) mOT += wk.ot; }
+    ws = addDays(ws, 7);
+  }
+  const cur = weekSummary(S, weekStart(T)), per = r.prev && r.next ? jobs.map(j => { const h = rangeHours(S, j.id, r.prev, addDays(r.next, -1)), rate = num(j.rate); return { j, h, gross: rate != null ? h.reg * rate + h.ot * rate * (num(j.otMult) || 1.5) : null }; }) : [];
+  return `<div class="card hero"><div class="l">Esta semana (seg–dom)</div><div class="v">${fmtH(cur.hours)}</div><div class="s">${fmtH(cur.reg)} normais${cur.ot > 0 ? ` · <b>${fmtH(cur.ot)} extras (${otMultTxt(cur.byJob.filter(x => x.ot > 0).map(x => x.job))})</b>` : ' · extra só acima de ' + (num(jobs[0].otThreshold) || 40) + 'h'} · bruto estimado ${mt(cur.gross)}</div></div>
+  <div class="cal-nav"><button class="btn s" data-a="cal" data-v="-1">←</button><b>${monthName}</b><button class="btn s" data-a="cal" data-v="1">→</button><button class="btn s" data-a="cal" data-v="0">Hoje</button></div>
+  <div class="cal"><div class="cal-row cal-h">${DOW.map(d => `<span>${d.slice(0, 3)}</span>`).join('')}<span>Σ semana</span></div>${rows}</div>
+  <div class="cal-leg"><span><i class="dot plan"></i> Vou trabalhar</span><span><i class="dot work"></i> Trabalhei</span><span><i class="dot off"></i> Day off</span></div>
+  <div class="acts" style="margin:0 0 8px"><button class="btn s" data-a="markWeek">Marcar seg–sex desta semana</button><button class="btn s" data-a="copyWeek">Copiar a semana passada</button></div>
+  ${(() => { const pend = S.agenda.filter(a => a.type !== 'off' && a.status === 'Planejado' && a.date <= T && !S.agenda.some(x => x.date === a.date && x.type !== 'off' && x.status !== 'Planejado')).map(a => a.date).filter((d, i, arr) => arr.indexOf(d) === i).sort(); return pend.length ? `<div class="card"><h2>Dias para lançar as horas</h2>${pend.map(d => `<div class="row"><div class="main"><div class="t">${fmtDate(d)}</div><div class="sub">Marcado como dia de trabalho</div></div><button class="btn s p" data-a="day" data-date="${d}">Lançar horas</button></div>`).join('')}</div>` : ''; })()}
+  <div class="grid"><div class="card"><div class="k">Horas no mês</div><div class="v">${fmtH(mHours)}</div><div class="sub">${mDays} dia(s) trabalhado(s)</div></div><div class="card"><div class="k">Extras no mês</div><div class="v">${fmtH(mOT)}</div><div class="sub">${mOff} day off</div></div></div>
+  <div class="card"><h2>Período de pagamento atual</h2>${r.prev ? `<div class="sub">${fmtDate(r.prev)} → ${fmtDate(addDays(r.next, -1))} · pagamento em ${fmtDate(r.next)}</div>${per.map(x => `<div class="row"><div class="main"><div class="t">${esc(x.j.name || 'Job')}</div><div class="sub">normais ${fmtH(x.h.reg)} · extras ${fmtH(x.h.ot)}</div></div><div class="amt">${x.gross != null ? m(x.gross) : '—'}<span class="brl">bruto est.</span></div></div>`).join('')}
+    <div class="acts"><button class="btn p" data-a="genPay">Gerar pagamento estimado do período</button></div><div class="note">Cria um pagamento <b>estimado</b> com as horas do calendário e os impostos do seu estado. Não entra no saldo até você informar o valor que caiu na conta.</div>` : '<div class="empty">Defina a frequência e uma data de pagamento em Ajustes.</div>'}</div>
+  <div class="note">Hora extra: horas acima de ${num(jobs[0].otThreshold) || 40}h na semana valem ${num(jobs[0].otMult) || 1.5}×${multi ? ' (cada job conta separado)' : ''}. Ajuste em Ajustes › Jobs.</div>`;
+}
+
+function viewFin() {
+  const T = T0(), r = calc(S, T), ctx = ctxOf(S);
+  const seg = `<div class="seg">${[['resumo', 'Resumo'], ['desp', 'Despesas'], ['rec', 'Salários']].map(([k, l]) => `<button class="${ui.fin === k ? 'on' : ''}" data-a="fin" data-v="${k}">${l}</button>`).join('')}</div>`;
+  if (ui.fin === 'resumo') {
+    const rg = { week: ['Semana', r.spentWeek, r.receivedWeek, r.byCatWeek, `${fmtDateShort(r.ws)}–${fmtDateShort(r.we)}`], month: ['Mês', r.spentMonth, r.receivedMonth, r.byCatMonth, T.slice(0, 7).split('-').reverse().join('/')] }[ui.range];
+    const cb = Object.entries(S.setup.catBudgets || {}).filter(([c, v]) => num(v));
+    return seg + `<div class="seg">${[['week', 'Semana'], ['month', 'Mês']].map(([k, l]) => `<button class="${ui.range === k ? 'on' : ''}" data-a="range" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="grid"><div class="card"><div class="k">Gasto · ${esc(rg[4])}</div><div class="v">${m(rg[1])}</div></div><div class="card"><div class="k">Recebido confirmado</div><div class="v">${m(rg[2])}</div></div>
+    <div class="card"><div class="k">Guardado (recebido − gasto)</div><div class="v">${m(rg[2] - rg[1])}</div></div><div class="card"><div class="k">Pendente de confirmar</div><div class="v">${m(r.pendingNet)}</div><div class="sub">${r.pendingCount} estimativa(s)</div></div></div>
+    <div class="card"><h2>Por categoria</h2>${bars(rg[3], catColor)}</div>
+    ${cb.length ? `<div class="card"><h2>Limites por categoria (mês)</h2>${cb.map(([c, v]) => { const s = (r.byCatMonth.find(x => x.label === c) || { value: 0 }).value, p = s / num(v); return `<div class="sub" style="margin-top:8px">${esc(c)}: ${mt(s)} / ${mt(num(v))}</div><div class="prog"><i style="width:${Math.min(100, p * 100)}%;background:${p > 1 ? 'var(--bad)' : p >= .8 ? 'var(--warn)' : 'var(--acc)'}"></i></div>`; }).join('')}</div>` : ''}
+    <div class="card"><h2>Previsão ${badge('estimativa', 'info')}</h2>${r.projectedBalance != null ? `<div class="kv"><span>Saldo atual</span><span>${mt(r.balance)}</span><span>Gasto médio/dia</span><span>${mt(r.avgDaily)}</span><span>Dias até o próximo pagamento</span><span>${r.daysToNext}</span><span>Saldo projetado (sem salário)</span><span><b>${mt(r.projectedBalance)}</b></span></div>` : '<div class="empty">Precisa de despesas recentes e de uma data de pagamento configurada.</div>'}
+    ${r.nextPay ? `<div class="note">Próximo pagamento: líquido estimado ${mt(r.nextPay.net)} (${esc(r.nextPay.kind)}). Valor previsto — não conta como disponível.</div>` : ''}${r.scheduledExpenses ? `<div class="note">Despesas com data futura já lançadas: ${mt(r.scheduledExpenses)} (fora do saldo).</div>` : ''}</div>
+    ${S.setup.showBRL && fxv() ? `<div class="note">Conversão: US$ 1 = R$ ${fxv().toFixed(4)} em ${fmtDate(S.setup.fxDate)} (informado por você).</div>` : ''}`;
+  }
+  if (ui.fin === 'desp') {
+    const months = [...new Set(S.expenses.map(e => (e.date || '').slice(0, 7)).filter(Boolean))].sort().reverse();
+    const f = ui.ef, q = norm(f.q);
+    const list = S.expenses.filter(e => (f.month === 'all' || (e.date || '').startsWith(f.month)) && (f.cat === 'all' || e.category === f.cat) && (!q || norm([e.merchant, e.note, e.category, e.payment].join(' ')).includes(q))).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    return seg + `<div class="acts" style="margin:0 0 8px"><button class="btn p" data-a="add" data-e="expense">+ Despesa</button><button class="btn" data-a="csvimport">Importar CSV</button><button class="btn" data-a="csvexport">Exportar CSV</button></div>
+    <div class="filters"><select data-f="ef.month"><option value="all">Todos os meses</option>${months.map(x => `<option value="${x}"${f.month === x ? ' selected' : ''}>${x.split('-').reverse().join('/')}</option>`).join('')}</select>
+    <select data-f="ef.cat"><option value="all">Todas as categorias</option>${opt(S.categories, f.cat)}</select><input class="full" id="ef_q" data-f="ef.q" placeholder="Buscar…" value="${esc(f.q)}"></div>
+    <div class="card"><div class="sub">${list.length} lançamento(s) · total ${mt(sum(list.map(e => e.amount)))}</div>${list.length ? list.map(e => `<div class="row"><div class="main"><div class="t">${esc(e.merchant || e.category)}</div><div class="sub">${fmtDate(e.date)} · ${esc(e.category)}${e.payment ? ' · ' + esc(e.payment) : ''}${e.date > T ? ' · agendada' : ''}</div>${e.note ? `<div class="sub">${esc(e.note)}</div>` : ''}
+      <div class="acts"><button class="btn s" data-a="edit" data-e="expense" data-id="${e.id}">Editar</button><button class="btn s d" data-a="del" data-e="expense" data-id="${e.id}" data-l="${esc(e.merchant || e.category)}">Excluir</button></div></div><div class="amt">${m(e.amount)}</div></div>`).join('') : '<div class="empty">Nenhuma despesa. Use “+ Despesa”.</div>'}</div>`;
+  }
+  const list = S.incomes.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')), lr = ctx.learned;
+  return seg + `<div class="acts" style="margin:0 0 8px"><button class="btn p" data-a="add" data-e="income">+ Pagamento</button><button class="btn" data-a="csvexport2">Exportar CSV</button></div>
+  <div class="note"><b>Aqui ficam seus salários.</b> Não precisa de comprovante: quando o dinheiro cair na conta, abra o pagamento e informe só o <b>valor líquido</b> que apareceu no app do banco. Enquanto você não informar, ele é só uma <b>previsão</b> e não entra no saldo. A previsão desconta impostos automaticamente (${esc(stateName(S.setup.state))}${S.setup.ficaExempt ? ', FICA isento' : ''}); ${lr != null && S.setup.useLearned !== false ? `usando a média dos seus paystubs (${(lr * 100).toFixed(1)}% de desconto).` : 'informe o 1º valor recebido para calibrar.'}</div>
+  <div class="card">${list.length ? list.map(i => { const c = incomeCalc(i, ctx), conf = i.status === 'confirmado'; return `<div class="row"><div class="main"><div class="t">${esc(i.employer || 'Pagamento')} ${badge(conf ? 'Recebido' : 'Previsão', conf ? 'ok' : 'warn')}${i.auto ? badge('da agenda', 'info') : ''}</div><div class="sub">${fmtDate(i.date)}${i.periodStart ? ` · período ${fmtDateShort(i.periodStart)}–${fmtDateShort(i.periodEnd)}` : ''}</div>
+    ${kv([['Gross', c.gross != null ? mt(c.gross) : ''], ['Horas', i.hours != null || i.otHours != null ? `${i.hours || 0}h + ${i.otHours || 0}h extra` : ''], ['Tips', i.tips != null ? mt(i.tips) : ''], ['Descontos', c.gross != null ? mt(c.ded) + (c.autoDed ? ' (estimado)' : '') : ''], ['↳ Federal / Estado / FICA', c.est ? `${mt(c.est.fed)} / ${mt(c.est.state)} / ${mt(c.est.fica)}` : '']])}
+    <div class="acts"><button class="btn s" data-a="edit" data-e="income" data-id="${i.id}">${conf ? 'Editar' : 'Informar valor recebido'}</button><button class="btn s d" data-a="del" data-e="income" data-id="${i.id}" data-l="${esc(i.employer || 'pagamento')}">Excluir</button></div></div><div class="amt ${conf ? 'pos' : 'est'}">${m(c.net)}<span class="brl">líquido</span></div></div>`; }).join('') : '<div class="empty">Nenhum pagamento ainda. Lance suas horas no calendário (aba Trabalho) e gere o estimado.</div>'}</div>`;
+}
+
+function viewWish() {
+  const T = T0(), f = ui.wf, q = norm(f.q), su = S.setup, tot = wishTotals(S.wishlist, T, su);
+  const cats = [...new Set(S.wishlist.map(w => w.category).filter(Boolean))];
+  const list = S.wishlist.filter(w => (f.status === 'all' || w.status === f.status) && (f.cat === 'all' || w.category === f.cat) && (f.pri === 'all' || w.priority === f.pri) && (!q || norm([w.name, w.brand, w.store].join(' ')).includes(q)));
+  return `<form id="qwish" class="card"><h2>Adicionar por link</h2><div class="fg"><label class="f">Cole o link do produto<input name="url" placeholder="https://…" required></label><label class="f half">Preço-alvo (opcional)<input name="target" inputmode="decimal"></label><div class="half" style="align-self:end;margin-bottom:10px"><button class="btn p bigbtn" type="submit">Adicionar</button></div></div>
+    <div class="note">Só isso. O imposto sai automático pelo estado (${esc(stateName(su.state))}: ${salesRate(su.state, su).toFixed(2).replace(/\.?0+$/, '')}%). Para ver preço e promoções, use “Pedir promoção ao Claude” no item e cole no chat.</div></form>
+  <div class="grid"><div class="card"><div class="k">Total da wishlist (ativos)</div><div class="v">${m(tot.total)}</div><div class="sub">${tot.count} item(ns) · com imposto e frete</div></div>
+  <div class="card"><div class="k">Já comprado</div><div class="v">${m(tot.bought)}</div><div class="sub">${tot.boughtCount} item(ns)</div></div>
+  <div class="card" style="grid-column:1/-1"><div class="k">Economia potencial ao atingir os preços-alvo</div><div class="v">${m(tot.saving)}</div></div></div>
+  <div class="alert info" style="margin-top:10px">O app não consulta lojas nem avisa sozinho. Eu consigo olhar o link e as promoções quando você me mandar no chat, e posso criar uma verificação agendada que te avisa no celular — é só pedir.</div>
+  <div class="acts" style="margin:10px 0 0"><button class="btn" data-a="add" data-e="wish">+ Item completo</button><button class="btn" data-a="jsonimport">Importar pesquisa (JSON)</button></div>
+  <div class="filters"><select data-f="wf.status"><option value="all">Todos os status</option>${opt(WISH_STATUS, f.status)}</select><select data-f="wf.pri"><option value="all">Toda prioridade</option>${opt(PRIORITY, f.pri)}</select>
+  <select data-f="wf.cat"><option value="all">Todas as categorias</option>${opt(cats, f.cat)}</select><input id="wf_q" data-f="wf.q" placeholder="Buscar…" value="${esc(f.q)}"></div>
+  ${list.length ? list.map(w => { const c = wishCalc(w, T, su); const sc = { Comprado: 'ok', 'Boa oferta': 'ok', Descartado: 'mute', Monitorando: 'info' }[w.status] || 'warn';
+    return `<div class="card"><div class="row" style="border:0;padding:0"><div class="main"><div class="t">${esc(w.name)} ${badge(w.status, sc)}${w.priority ? badge(w.priority, 'mute') : ''}</div><div class="sub">${esc([w.brand, w.category, w.store].filter(Boolean).join(' · '))}</div></div><div class="amt">${c.price != null ? m(c.price) : '—'}</div></div>
+    ${!['Comprado', 'Descartado'].includes(w.status) ? `<div class="alert ${c.rec === 'buy' ? 'ok' : c.rec === 'wait' ? 'warn' : 'info'}"><b>${esc(c.refText)}.</b> ${esc(c.recText)}</div>` : ''}
+    ${kv([['Imposto', c.price != null ? `${c.taxPct.toFixed(2).replace(/\.?0+$/, '')}% (${esc(c.code)}) = ${mt(c.tax)}` : ''], ['Total c/ imposto', c.landed != null ? mt(c.landed) : ''], ['Alvo / máximo', (c.target != null ? mt(c.target) : '—') + ' / ' + (c.max != null ? mt(c.max) : '—')], ['Referência (média)', c.avg != null ? mt(c.avg) : ''], ['Consulta', w.checked ? fmtDate(w.checked) + (c.stale ? ` (${c.daysOld} dias — desatualizado)` : '') : ''], ['Fonte', w.source], ['Pago', w.status === 'Comprado' && num(w.boughtPrice) != null ? mt(num(w.boughtPrice)) : ''], ['Notas', w.notes]])}
+    <div class="acts">${link(w.url, 'Ver loja')}${w.status !== 'Comprado' ? `<button class="btn s p" data-a="buy" data-id="${w.id}">Comprei → lançar despesa</button>` : (w.expenseId ? badge('Despesa lançada', 'ok') : `<button class="btn s" data-a="buy" data-id="${w.id}">Lançar como despesa</button>`)}
+    ${askBtn(prompt('wish', { name: w.name, url: safeUrl(w.url), state: w.state, target: w.target, max: w.max }), 'Pedir promoção ao Claude')}<button class="btn s" data-a="edit" data-e="wish" data-id="${w.id}">Editar</button><button class="btn s d" data-a="del" data-e="wish" data-id="${w.id}" data-l="${esc(w.name)}">Excluir</button></div></div>`; }).join('') : '<div class="empty">Sua wishlist está vazia. Cole um link acima.</div>'}`;
+}
+
+function viewTrips() {
+  const T = T0();
+  if (ui.tripId) {
+    const t = S.trips.find(x => x.id === ui.tripId); if (!t) { ui.tripId = null; return viewTrips(); }
+    const c = tripCalc(t, T), items = t.items || [], opts = t.options || [], cats = Object.entries(c.byCat);
+    return `<div class="acts" style="margin:6px 0"><button class="btn s" data-a="tripback">← Viagens</button><button class="btn s" data-a="edit" data-e="trip" data-id="${t.id}">Editar viagem</button><button class="btn s d" data-a="del" data-e="trip" data-id="${t.id}" data-l="${esc(t.dest)}">Excluir</button></div>
+    <div class="card hero"><div class="l">${esc(t.origin || S.setup.city)} → ${esc(t.dest)}</div><div class="v">${m(c.planned)}</div><div class="s">${t.dayTrip === 'Sim' ? 'Bate e volta · ' : ''}${t.start ? fmtDate(t.start) : 'sem data'}${t.end && t.dayTrip !== 'Sim' ? ' → ' + fmtDate(t.end) : ''} · ${c.travelers} viajante(s) · ${mt(c.perPerson)} por pessoa</div></div>
+    <div class="grid" style="margin-top:10px"><div class="card"><div class="k">Confirmado / pago</div><div class="v">${m(c.confirmed)}</div><div class="sub">Já pago: ${mt(c.paidAmt)}</div></div><div class="card"><div class="k">Pendente + estimativa</div><div class="v">${m(c.pendingAmt + c.estimate)}</div><div class="sub">Pend. ${mt(c.pendingAmt)} · Estim. ${mt(c.estimate)}</div></div></div>
+    <div class="card"><h2>Quanto guardar</h2>${c.perWeek != null ? `<div class="v">${m(c.perWeek)} <span class="sub">/ semana</span></div><div class="sub">(${mt(c.planned)} previsto − ${mt(c.saved)} guardado) ÷ ${c.weeks.toFixed(1)} semanas até a ida. Estimativa.</div>` : '<div class="empty">Informe a data de ida (e quanto já guardou) para calcular.</div>'}</div>
+    ${c.hasScen ? `<div class="card"><h2>Cenários</h2><div class="kv"><span>Econômico</span><span>${mt(c.econ)}</span><span>Intermediário</span><span>${mt(c.planned)}</span><span>Confortável</span><span>${mt(c.conf)}</span></div><div class="note">Itens sem valor de cenário usam o previsto.</div></div>` : ''}
+    <div class="card"><h2>Planejado × real por categoria</h2>${cats.length ? `<table class="t"><tr><th>Categoria</th><th>Previsto</th><th>Pago</th><th>Real</th></tr>${cats.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${mt(v.planned)}</td><td>${mt(v.paid)}</td><td>${v.actual ? mt(v.actual) : '—'}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${mt(c.planned)}</b></td><td><b>${mt(c.paidAmt)}</b></td><td><b>${c.hasActual ? mt(c.actual) : '—'}</b></td></tr></table>${c.hasActual ? `<div class="note">Diferença real − previsto: ${mt(c.actual - sum(items.filter(i => num(i.actual) != null).map(i => num(i.planned))))} (só itens com gasto real).</div>` : ''}` : '<div class="empty">Sem itens.</div>'}</div>
+    <div class="card"><h2>Orçamento</h2><div class="acts" style="margin:0 0 6px">${[['Transporte', 'Transporte'], ['Hospedagem', 'Hotel'], ['Lazer (ingressos)', 'Ingressos'], ['Alimentação', 'Alimentação'], ['Outros', 'Outro']].filter(x => !(t.dayTrip === 'Sim' && x[0] === 'Hospedagem')).map(x => `<button class="btn p s" data-a="add" data-e="tripitem" data-p="${t.id}" data-tc="${esc(x[0])}">+ ${x[1]}</button>`).join('')}${num(t.foodDay) ? `<button class="btn s" data-a="genFood" data-id="${t.id}">Gerar alimentação (${mt(num(t.foodDay))}/dia)</button>` : ''}${c.hasActual ? `<button class="btn s" data-a="posttrip" data-id="${t.id}">Lançar gastos reais como despesas</button>` : ''}</div>
+    ${items.length ? items.map(i => `<div class="row"><div class="main"><div class="t">${esc(i.desc)} ${badge(i.status, { Paga: 'ok', Confirmada: 'ok', Pendente: 'warn', Estimativa: 'mute' }[i.status] || 'mute')}</div><div class="sub">${esc(i.category)}${num(i.paid) != null ? ' · pago ' + mt(num(i.paid)) : ''}${num(i.actual) != null ? ' · real ' + mt(num(i.actual)) : ''}${i.source ? ' · ' + esc(i.source) : ''}</div>
+      <div class="acts">${link(i.url, 'Link')}<button class="btn s" data-a="edit" data-e="tripitem" data-p="${t.id}" data-id="${i.id}">Editar</button><button class="btn s d" data-a="del" data-e="tripitem" data-p="${t.id}" data-id="${i.id}" data-l="${esc(i.desc)}">Excluir</button></div></div><div class="amt">${m(num(i.planned))}</div></div>`).join('') : '<div class="empty">Adicione transporte, hospedagem, alimentação, passeios etc.</div>'}</div>
+    <div class="card"><h2>Opções pesquisadas</h2><div class="acts" style="margin:0 0 6px"><button class="btn s p" data-a="add" data-e="option" data-p="${t.id}">+ Opção</button><button class="btn s" data-a="jsonimport">Importar pesquisa</button>${askBtn(prompt('trip', t), 'Pedir pesquisa ao Claude')}</div>
+    ${opts.length ? opts.map(o => `<div class="row"><div class="main"><div class="t">${esc(o.name)} ${badge(o.type, 'info')}</div>${kv([['Duração', o.duration], ['Local', o.place], ['Segurança', o.safety], ['Fonte', o.source], ['Consulta', o.checked ? fmtDate(o.checked) : '']])}
+      <div class="acts">${link(o.url, 'Link oficial')}<button class="btn s" data-a="optToItem" data-p="${t.id}" data-id="${o.id}">Adicionar ao orçamento</button><button class="btn s" data-a="edit" data-e="option" data-p="${t.id}" data-id="${o.id}">Editar</button><button class="btn s d" data-a="del" data-e="option" data-p="${t.id}" data-id="${o.id}" data-l="${esc(o.name)}">Excluir</button></div></div><div class="amt">${m(num(o.price))}</div></div>`).join('') : '<div class="empty">Sem opções ainda.</div>'}</div>`;
+  }
+  const trips = S.trips.slice().sort((a, b) => (a.start || '9').localeCompare(b.start || '9'));
+  return `<div class="acts" style="margin:6px 0"><button class="btn p" data-a="add" data-e="trip">+ Nova viagem</button><button class="btn" data-a="jsonimport">Importar pesquisa (JSON)</button></div>
+  ${trips.length ? trips.map(t => { const c = tripCalc(t, T); return `<div class="card" data-a="trip" data-id="${t.id}" style="cursor:pointer"><div class="row" style="border:0;padding:0"><div class="main"><div class="t">${esc(t.dest)}</div><div class="sub">${t.start ? fmtDate(t.start) : 'sem data'}${t.end ? ' → ' + fmtDate(t.end) : ''} · ${c.travelers} pessoa(s)</div><div class="sub">${(t.items || []).length} item(ns) · confirmado ${mt(c.confirmed)}</div></div><div class="amt">${m(c.planned)}<span class="brl">${mt(c.perPerson)}/pessoa</span></div></div></div>`; }).join('') : '<div class="empty">Nenhuma viagem cadastrada.</div>'}`;
+}
+
+function viewBank() {
+  const f = ui.bf, T = T0(), bp = bankPlan(S);
+  const list = S.banks.filter(b => (f.type === 'all' || b.type === f.type) && (f.stage === 'all' || (b.stage || 'Pesquisando') === f.stage)).sort((a, b) => (SLOT_STAGES.includes(b.stage) ? 1 : 0) - (SLOT_STAGES.includes(a.stage) ? 1 : 0) || bankNet(b) - bankNet(a));
+  const hasChase = S.banks.some(b => /chase/i.test(b.name));
+  return `<div class="card hero"><div class="l">Bônus de bancos · meta: máximo de bônus em até ${bp.max} contas</div><div class="v">${mt(bp.potential)}</div>
+    <div class="pbar">${Array.from({ length: bp.max }, (_, i) => `<i class="${i < bp.used ? 'on' : ''}" style="${i < bp.used ? 'background:var(--aura)' : 'background:rgba(255,255,255,.25)'}"></i>`).join('')}</div>
+    <div class="s">${bp.used}/${bp.max} contas usadas · recebido ${mt(bp.received)} · em andamento ${mt(bp.pending)} · escolhidas ${mt(bp.planned)}</div></div>
+  ${bp.free > 0 && bp.picks.length ? `<div class="alert info"><b>Sugestão p/ ${bp.free} vaga(s) livre(s):</b> ${bp.picks.map(b => `${esc(b.name)} (${mt(bankNet(b))} líquido)`).join(', ')}. Baseado no benefício líquido que você cadastrou; confirme elegibilidade J-1 antes.</div>` : ''}
+  <div class="alert info"><b>Seu plano:</b> 1) Chase: US$ 400 ao receber US$ 1.000 em direct deposit (2 primeiros paychecks) → 2) Capital One → 3) um cartão de crédito (mande as opções que eu analiso).</div>
+  <div class="acts" style="margin:6px 0">${!hasChase ? `<button class="btn b s" data-a="addChase">+ Chase (US$ 400)</button>` : ''}${!S.banks.some(b => /capital ?one/i.test(b.name)) ? `<button class="btn s" data-a="addCapOne">+ Capital One (próximo)</button>` : ''}</div>
+  <div class="alert warn">Nunca informe senhas, logins, SSN, passaporte ou número completo de cartão aqui. Só dados públicos das ofertas e o andamento do seu bônus.</div>
+  <details class="card"><summary>Antes de abrir conta ou cartão</summary><ul><li><b>Hard inquiry:</b> cartão novo gera consulta de crédito e pode baixar a pontuação por um tempo — evite pedir vários.</li><li><b>Juros:</b> se não pagar a fatura inteira, os juros costumam anular o bônus.</li><li><b>Taxas:</b> mensais e anuidade podem comer o bônus; veja como isentar.</li><li><b>Gasto mínimo:</b> só vale se for gastar aquilo de qualquer forma.</li><li><b>Encerrar cedo:</b> fechar antes do prazo pode fazer perder o bônus.</li><li>“Líquido” = bônus − taxa mensal × meses − anuidade.</li></ul></details>
+  <div class="acts" style="margin:8px 0"><button class="btn p" data-a="add" data-e="bank">+ Opção</button><button class="btn" data-a="jsonimport">Importar pesquisa (JSON)</button>${askBtn(prompt('bank'), 'Pedir pesquisa ao Claude')}</div>
+  <div class="filters"><select data-f="bf.stage"><option value="all">Todas as situações</option>${opt(BANK_STAGES, f.stage)}</select><select data-f="bf.type"><option value="all">Todos os tipos</option>${opt(BANK_TYPES, f.type)}</select></div>
+  ${list.length ? list.map(b => { const net = bankNet(b), st = b.stage || 'Pesquisando', dl = bankDeadline(b, T), ec = { [ELIG[0]]: 'ok', [ELIG[1]]: 'warn', [ELIG[2]]: 'bad' }[b.elig] || 'mute', old = b.checked && d2n(T) - d2n(b.checked) > 14;
+    return `<div class="card"><div class="row" style="border:0;padding:0"><div class="main"><div class="t">${esc(b.name)}</div><div>${badge(st, st === 'Bônus recebido' ? 'ok' : SLOT_STAGES.includes(st) ? 'bor' : 'mute')}${badge(b.type, 'info')}${b.elig ? badge(b.elig, ec) : ''}${b.offerStatus === 'Encerrada' ? badge('Oferta encerrada', 'bad') : ''}</div></div><div class="amt">${m(num(b.bonus))}<span class="brl">líquido ${mt(net)}</span></div></div>
+    ${dl && st !== 'Bônus recebido' && st !== 'Descartada' ? `<div class="alert ${dl.left < 0 ? 'bad' : dl.left <= 14 ? 'warn' : 'info'}">Prazo do bônus: ${fmtDate(dl.date)} (${dl.left < 0 ? 'venceu' : 'faltam ' + dl.left + ' dias'})</div>` : ''}
+    ${kv([['Requisitos', b.req], ['Direct deposit / depósito', num(b.minDeposit) != null ? mt(num(b.minDeposit)) : ''], ['Gasto mín.', num(b.minSpend) != null ? mt(num(b.minSpend)) : ''], ['Taxa mensal', num(b.monthlyFee) != null ? mt(num(b.monthlyFee)) : ''], ['Anuidade', num(b.annualFee) != null ? mt(num(b.annualFee)) : ''], ['Saldo mín.', num(b.minBalance) != null ? mt(num(b.minBalance)) : ''], ['Isenção', b.feeWaiver], ['Documentos', b.docs], ['Disponibilidade', b.local], ['Aberta em', b.openedDate ? fmtDate(b.openedDate) : ''], ['Bônus recebido', st === 'Bônus recebido' ? `${mt(num(b.bonusReceivedAmt) != null ? num(b.bonusReceivedAmt) : num(b.bonus))} em ${fmtDate(b.bonusReceivedDate)}` : ''], ['Consulta', b.checked ? fmtDate(b.checked) + (old ? ' — reconfirme' : '') : ''], ['Notas', b.notes]])}
+    ${(() => { const md = num(b.minDeposit); if (md == null || !b.openedDate || st === 'Bônus recebido') return ''; const cx = ctxOf(S), got = sum(S.incomes.filter(i => i.status === 'confirmado' && i.date >= b.openedDate).map(i => incomeCalc(i, cx).net)); return `<div class="sub" style="margin-top:6px">Salário recebido desde a abertura: ${mt(got)} de ${mt(md)}</div><div class="prog"><i style="width:${Math.min(100, got / md * 100)}%"></i></div><div class="note">Estimativa a partir dos seus salários informados; o banco conta só depósitos elegíveis.</div>`; })()}
+    ${SLOT_STAGES.includes(st) && st !== 'Bônus recebido' ? `<div class="acts"><button class="btn s ${b.depositDone ? 'p' : ''}" data-a="flag" data-id="${b.id}" data-k="depositDone">${b.depositDone ? '✓' : '○'} Direct deposit</button><button class="btn s ${b.spendDone ? 'p' : ''}" data-a="flag" data-id="${b.id}" data-k="spendDone">${b.spendDone ? '✓' : '○'} Gasto mínimo</button></div>` : ''}
+    <div class="acts">${st === 'Pesquisando' ? `<button class="btn s b" data-a="stage" data-id="${b.id}" data-v="Escolhida">Escolher</button>` : ''}${st === 'Escolhida' ? `<button class="btn s b" data-a="stage" data-id="${b.id}" data-v="Conta aberta">Conta aberta</button>` : ''}${st === 'Conta aberta' ? `<button class="btn s b" data-a="stage" data-id="${b.id}" data-v="Requisitos em andamento">Cumprindo requisitos</button>` : ''}${['Conta aberta', 'Requisitos em andamento'].includes(st) ? `<button class="btn s p" data-a="stage" data-id="${b.id}" data-v="Bônus recebido">Bônus recebido ✓</button>` : ''}${st !== 'Descartada' && st !== 'Bônus recebido' ? `<button class="btn s" data-a="stage" data-id="${b.id}" data-v="Descartada">Descartar</button>` : ''}${st === 'Descartada' ? `<button class="btn s" data-a="stage" data-id="${b.id}" data-v="Pesquisando">Reabrir</button>` : ''}
+    ${link(b.url, 'Link oficial')}<button class="btn s" data-a="edit" data-e="bank" data-id="${b.id}">Editar</button><button class="btn s d" data-a="del" data-e="bank" data-id="${b.id}" data-l="${esc(b.name)}">Excluir</button></div></div>`; }).join('') : '<div class="empty">Nenhuma opção cadastrada. Mande as informações dos bancos e dos bônus no chat que eu devolvo pronto para importar, ou cadastre aqui.</div>'}`;
+}
+
+const PIN = { 'Housing': '🏠', 'Resort/Trabalho': '🏨', 'Compras': '🛍', 'Supermercado': '🛒', 'Lazer': '🎿', 'Trilha': '🥾', 'Parque/Praça': '🌳', 'Outro': '📍' };
+const NEARBY = [
+  { sid: 'b-greene-tv', g: 'Bancos', name: 'Bank of Greene County — Tannersville', address: '6176 Main St, Tannersville, NY 12485', notes: 'Único banco com agência em Tannersville (a mais perto de Hunter). Tel. 518-589-0800. Banco local: confirme se abre conta para J-1 e se há bônus.', url: 'https://www.thebankofgreenecounty.com/branches/tannersville' },
+  { sid: 'b-citizens-atm', g: 'Bancos', name: 'Citizens — ATM em Hunter (não confirmado)', address: '7582 Route 23A, Hunter, NY 12442', notes: 'Aparece só como caixa eletrônico em diretório; confirme no Maps antes de ir.' },
+  { sid: 'b-key-catskill', g: 'Bancos', name: 'KeyBank — Catskill', address: '245 West Bridge St, Catskill, NY 12414', notes: 'Agência completa em Catskill (~16 mi a leste de Tannersville).', url: 'https://www.key.com/locations/ny/catskill/BRCH32900228/245-west-bridge-st' },
+  { sid: 'b-greene-catskill', g: 'Bancos', name: 'Bank of Greene County — Catskill', address: '100 Catskill Commons, Catskill, NY 12414', notes: 'Há outra agência em 425 Main St, Catskill.' },
+  { sid: 'b-chase-kingston', g: 'Bancos', name: 'Chase — Kingston Plaza', address: '256 Plaza Road, Kingston, NY 12401', notes: 'Agência Chase mais próxima que encontrei (tel. 866-204-3313). Outra: 2 Plattekill Ave, New Paltz. Confira horários e distância no Maps.', url: 'https://www.chase.com/locator' },
+  { sid: 'b-chv-kingston', g: 'Bancos', name: 'Catskill Hudson Bank — Kingston', address: '101 Kings Mall Court, Kingston, NY 12401', notes: 'Tel. 845-334-0124. Seg–sex a partir das 8h30; sáb 9h–12h (diretório, confirme).' },
+  { sid: 'b-usb-phoenicia', g: 'Bancos', name: 'Ulster Savings Bank — Phoenicia', address: '58 Main St, Phoenicia, NY 12464', notes: 'Outras agências em Woodstock e Saugerties.', url: 'https://ulstersavings.com/locations/' },
+  { sid: 'b-capone', g: 'Bancos', name: 'Capital One — sem agência na região', notes: 'Nas fontes que consultei, as agências em NY ficam em NYC, Long Island, Westchester e Rockland (ex.: Nanuet). Conta online pode funcionar, mas o banco às vezes pede ida a uma agência para verificar identidade — confirme antes.', url: 'https://www.capitalone.com/bank/location-types' },
+  { sid: 'm-tops', g: 'Supermercados', name: 'Tops Friendly Market (Tannersville)', address: '6350 Main St, Tannersville, NY', notes: 'Listado como supermercado da área; horário e funcionamento atual NÃO confirmados. Um morador diz que não é o mais barato.' },
+  { sid: 'm-pc', g: 'Supermercados', name: 'Price Chopper — Catskill', address: '320 W Bridge St, Catskill, NY 12414', notes: 'Aberto 6h–23h todos os dias (site oficial). ~16 mi de Tannersville. Veja o cartão de fidelidade gratuito no site.', url: 'https://pricechopper.com/stores/ny/catskill/price-chopper-42.html' },
+  { sid: 'm-hf', g: 'Supermercados', name: 'Hannaford — West Hurley', address: '295 NY-375, West Hurley, NY', notes: 'My Hannaford Rewards: cadastro grátis, cupons personalizados. Mais longe; horário: confirmar.' },
+  { sid: 'l-wm-catskill', g: 'Lojas de desconto', name: 'Walmart Supercenter — Catskill (o mais perto de Hunter)', address: '30 Catskill Commons, Catskill, NY 12414', drive: '≈ 35–45 min (estimativa minha; veja o tempo real no Maps)', bus: 'Adirondack Trailways liga Hunter e Catskill (parada: Catskill Park & Ride, Main St & Oak Rd). Duração e horários: confirmar em trailways.com. Do ponto até o Walmart pode faltar trecho a pé/táxi.', notes: 'Aberto todos os dias 6h–23h (site do Walmart). Tel. 518-943-9423.', url: 'https://www.walmart.com/store/2351' },
+  { sid: 'l-wm-hudson', g: 'Lojas de desconto', name: 'Walmart Supercenter — Hudson', address: '460 Fairview Ave, Hudson, NY 12534', drive: '≈ 50–60 min (estimativa)', bus: 'Sem ônibus direto encontrado.', notes: 'Aberto 6h–23h. Fica a cerca de 10 mi do Walmart de Catskill (site do Walmart). Mesmo eixo de TJ Maxx e Kohl’s.', url: 'https://www.walmart.com/store/2097' },
+  { sid: 'l-wm-kingston', g: 'Lojas de desconto', name: 'Walmart Supercenter — Kingston', address: '601 Frank Sottile Blvd, Kingston, NY 12401', drive: '≈ 50–60 min (estimativa)', bus: 'Trailways direto Hunter → Kingston: cerca de 1h a 1h16, 1–2 ônibus por dia, a partir de ~US$ 18. Terminal em 400 Washington Ave, longe do Walmart: precisa de táxi/Uber ou outro ônibus local.', notes: 'Aberto 6h–23h. Há também um Sam’s Club em 801 Frank Sottile Blvd.', url: 'https://www.walmart.com/store/2504' },
+  { sid: 'l-tjmaxx-hudson', g: 'Lojas de desconto', name: 'TJ Maxx — Hudson (o mais perto que confirmei)', address: '450 Fairview Ave, Hudson, NY 12534', drive: '≈ 50–60 min (estimativa)', bus: 'Sem ônibus direto encontrado. Alternativa: ônibus até Catskill + carona/táxi.', notes: 'Horário típico 9h30–21h30 (diretório; confirme). Em Kingston não confirmei TJ Maxx, só Marshalls e HomeGoods. Outro TJ Maxx & HomeGoods: 2600 South Rd, Poughkeepsie.' },
+  { sid: 'l-marshalls-kingston', g: 'Lojas de desconto', name: 'Marshalls + HomeGoods — Kingston (Kings Mall)', address: '1200 Ulster Ave, Kingston, NY 12401', drive: '≈ 50–60 min (estimativa)', bus: 'Mesmo ônibus Hunter → Kingston (≈1h–1h16); depois táxi/Uber até a Ulster Ave.', notes: 'Marshalls tel. 845-336-5170. No mesmo endereço: Old Navy, DSW e HomeGoods. Marshalls também em Poughkeepsie (2600 South Rd).', url: 'https://www.marshalls.com/us/store/stores/Poughkeepsie-NY-12601/33/aboutstore' },
+  { sid: 'l-ross', g: 'Lojas de desconto', name: 'Ross Dress for Less — Poughkeepsie (Plaza 44) · confirmar abertura', address: 'Plaza 44, Poughkeepsie, NY', drive: '≈ 1h30–1h45 (estimativa)', bus: 'Cerca de 3h50 com baldeação (Poughkeepsie ↔ Hunter via Rosendale, rome2rio).', notes: 'Não achei Ross mais perto. Uma notícia diz que abriria em Plaza 44, em Poughkeepsie, mas não confirmei que já abriu nem o endereço exato. Confira no localizador do Ross antes de ir.', url: 'https://wpdh.com/ross-dress-for-less-poughkeepsie/' },
+  { sid: 'l-woodbury', g: 'Lojas de desconto', name: 'Woodbury Common Premium Outlets (outlet principal)', address: '498 Red Apple Ct, Central Valley, NY 10917', drive: '≈ 1h50–2h15 (estimativa; de Catskill são 70 mi / 1h22 segundo rome2rio)', bus: 'Sem ônibus direto de Catskill; via Newburgh leva cerca de 3h16 só de Catskill (rome2rio). De Hunter, some o trecho até Catskill: planeje 4h ou mais por trecho.', notes: 'Aberto todos os dias 10h–21h (site oficial). Tel. 845-928-4000. Vale ir de carro com alguém, em dia inteiro.', url: 'https://www.premiumoutlets.com/outlet/woodbury-common' },
+  { sid: 'l-kohls-hudson', g: 'Lojas de desconto', name: 'Kohl’s + Sephora — Hudson (o mais perto que confirmei)', address: '488 Fairview Ave, Hudson, NY 12534', drive: '≈ 50–60 min (estimativa)', bus: 'Sem ônibus direto encontrado. Alternativa: ônibus até Catskill + carona/táxi.', notes: 'Sephora funciona dentro do Kohl’s (tel. da Sephora 518-828-2593). Fica no mesmo eixo do Walmart e do TJ Maxx de Hudson. O Kohl’s de Kingston está a ~25 mi daqui.', url: 'https://www.sephora.com/happening/stores/kohls-at-hudson' },
+  { sid: 'l-kohls-kingston', g: 'Lojas de desconto', name: 'Kohl’s + Sephora — Kingston', address: '800 Miron Ln, Kingston, NY 12401', drive: '≈ 50–60 min (estimativa)', bus: 'Trailways direto Hunter → Kingston (≈1h–1h16); depois táxi/Uber até a Miron Ln.', notes: 'Sephora dentro do Kohl’s, tel. 845-336-6755, seg–sáb 9h–21h e dom 9h–20h (site da Sephora).', url: 'https://www.sephora.com/happening/stores/kohls-at-kingston' },
+  { sid: 'l-sephora-pk', g: 'Lojas de desconto', name: 'Sephora (loja própria) — Poughkeepsie Galleria', address: '2001 South Rd, Spc A208, Poughkeepsie, NY 12601', drive: '≈ 1h30–1h45 (estimativa)', bus: 'Cerca de 3h50 com baldeação (rome2rio).', notes: 'Tel. 845-297-5354. A loja própria mais perto que achei; as Sephora dentro do Kohl’s (Hudson e Kingston) são bem mais perto de Hunter.', url: 'https://www.sephora.com/happening/stores/poughkeepsie-galleria-mall' },
+  { sid: 'o-tville', g: 'Lojas de desconto', name: 'Tannersville — Main Street', address: 'Main St, Tannersville, NY 12485', notes: 'Lojas pequenas, pousadas e restaurantes; a opção mais perto de Hunter.' },
+  { sid: 'o-thrift', g: 'Lojas de desconto', name: 'Thrift: Sister Salvage 2.0 e Pay It Forward (Catskill)', notes: 'Brechós em Catskill. Endereço e horário: confirmar nos links.', url: 'https://www.greatnortherncatskills.com/attractions/sister-salvage-20' },
+  { sid: 't-krt', g: 'Trilhas de inverno', name: 'Kaaterskill Rail Trail', diff: 'Fácil', notes: '~3,2 mi (2–3h), de Laurel House Rd até Haines Falls. Boa para snowshoe, inclusive noturno.', url: 'https://www.catskillmountaineer.com/hiking-tannersville.html' },
+  { sid: 't-kfalls', g: 'Trilhas de inverno', name: 'Kaaterskill Falls — mirante (Laurel House Rd)', diff: 'Fácil', notes: '~1,4 mi ida e volta, pouco desnível; cachoeira congelada. Cuidado com gelo.', url: 'https://campcatskill.co/blogs/news/winter-hiking-in-the-catskills-part-1' },
+  { sid: 't-arb', g: 'Trilhas de inverno', name: 'Mountain Top Arboretum (Tannersville)', diff: 'Fácil', notes: 'Jardim público aberto de manhã a anoitecer o ano todo; bom para caminhada leve ou snowshoe.', url: 'https://greatnortherncatskills.com/winter-hikes' },
+  { sid: 't-hrt', g: 'Trilhas de inverno', name: 'Hunter Rail Trail', diff: 'Fácil', notes: '~2,75 mi só ida (≈1h). Estacione na Rt 214 ou na estrada da Hunter Mountain.', url: 'https://www.catskillmountaineer.com/hiking-tannersville.html' },
+  { sid: 't-huck', g: 'Trilhas de inverno', name: 'Huckleberry Trail / Bike Park', diff: 'Fácil', notes: 'Boa para caminhada e snowshoe; fica perto de restaurantes em Tannersville.', url: 'https://greatnortherncatskills.com/off-mountain-winter-activities' },
+  { sid: 't-nsl', g: 'Trilhas de inverno', name: 'North-South Lake (Haines Falls)', diff: 'Fácil a moderada', notes: 'Trilhas com vistas (Artist’s Rock, ruínas do Catskill Mountain House). Um roteiro de snowshoe iniciante tem ~4,5 mi e 300 ft de subida. A Platte Clove Road fecha de 1/nov a 15/abr.', url: 'https://www.iloveny.com/blog/post/winter-wonderland-catskills/' },
+  { sid: 't-tower', g: 'Trilhas de inverno', name: 'Hunter Mountain Fire Tower', diff: 'Difícil', notes: 'Um roteiro tem ~4,5 mi ida e volta (Hiking Project); guias falam em 7 mi e 2.000 ft de subida. Snowshoes recomendados; só com experiência, roupa certa e clima checado.', url: 'https://www.hikingproject.com/trail/gpx/7051492' },
+  { sid: 't-mtn-trails', g: 'Trilhas de inverno', name: 'Mountain Trails Cross Country Ski Center', address: '6198 Main St, Tannersville, NY', diff: 'Todos os níveis', notes: 'Mais de 30 km de trilhas preparadas; aluguel de esqui e de snowshoe (informado por entidades locais). Tel. 518-589-5361.', url: 'https://mtntrails.com' },
+  { sid: 't-rent', g: 'Trilhas de inverno', name: 'Hunter Mountain Outfitters (aluguel de snowshoe)', address: 'Tannersville, NY', notes: 'Compra ou aluguel de snowshoes. Confirme preço e horário.', url: 'https://catskillsvisitorcenter.org/?p=1828' }
+];
+const HB = 'Parada de ônibus em Hunter: 7738 Main St (Trailways). ';
+const INFO = {
+  'b-greene-tv': { drive: '≈ 10–15 min (estimativa)', bus: 'Trailways Hunter → Tannersville: ≈ 10–13 min, 1 ônibus por dia (parada em 5980 Main St, a poucos passos). Confirmar horário no trailways.com.', hours: 'Sex 8h30–18h, sáb 8h30–12h, dom fechado. Seg–qui: confirmar (tel. 518-589-0800).' },
+  'b-citizens-atm': { drive: '≈ 0–5 min (em Hunter, estimativa)', bus: 'Em Hunter, perto da parada do ônibus.', hours: 'Caixa eletrônico; horário não confirmado.' },
+  'b-key-catskill': { drive: '≈ 30–40 min (estimativa)', bus: HB + 'Há ônibus Adirondack Trailways Hunter ↔ Catskill; duração e horários: confirmar.', hours: 'Não confirmei: veja key.com.' },
+  'b-greene-catskill': { drive: '≈ 30–40 min (estimativa)', bus: HB + 'Ônibus Hunter ↔ Catskill; confirmar horários.', hours: 'Não confirmei para esta agência (Tannersville fecha ao meio-dia no sábado). Confirmar.' },
+  'b-chase-kingston': { drive: '≈ 50 min (estimativa)', bus: 'Trailways direto Hunter → Kingston ≈ 1h a 1h16 (terminal 400 Washington Ave); depois táxi/Uber. Também há rota com baldeação que para em “Kingston Plaza” (rome2rio).', hours: 'Seg, qui e sex 9h–17h; sáb 9h–14h; dom fechado. Ter e qua: confirmar.' },
+  'b-chv-kingston': { drive: '≈ 50 min (estimativa)', bus: 'Mesmo ônibus Hunter → Kingston (≈1h–1h16); depois táxi/Uber.', hours: 'Sex 8h30–17h, sáb 9h–12h, dom fechado. Outros dias: confirmar.' },
+  'b-usb-phoenicia': { drive: '≈ 35–40 min (estimativa)', bus: 'Sem ônibus confirmado até Phoenicia.', hours: 'Não confirmei: veja ulstersavings.com/locations.' },
+  'b-capone': { drive: 'Não se aplica (sem agência na região)', bus: 'Não se aplica.', hours: 'Atendimento online; agências só em NYC, Long Island, Westchester e Rockland.' },
+  'm-tops': { drive: '≈ 10–15 min (estimativa)', bus: 'Trailways Hunter → Tannersville ≈ 10–13 min, 1 por dia.', hours: 'Não confirmado.' },
+  'm-pc': { drive: '≈ 30–40 min (estimativa)', bus: HB + 'Ônibus Hunter ↔ Catskill; confirmar horários.', hours: 'Todos os dias 6h–23h.' },
+  'm-hf': { drive: '≈ 45 min (estimativa; Hunter ↔ Woodstock leva ~40 min, segundo I LOVE NY)', bus: 'Sem ônibus direto confirmado.', hours: 'Todos os dias 7h–22h. 24/12: 7h–18h; 25/12: fechado; 31/12: 7h–21h.' },
+  'l-wm-catskill': { hours: 'Todos os dias 6h–23h.' },
+  'l-wm-hudson': { drive: '≈ 45 min (fontes dizem 43 min, 27 mi)', hours: 'Todos os dias 6h–23h.' },
+  'l-wm-kingston': { hours: 'Todos os dias 6h–23h (Sam’s Club: 9h–20h).' },
+  'l-tjmaxx-hudson': { drive: '≈ 45–50 min (estimativa)', hours: 'Aprox. 9h30–21h30 (diretório; confirmar).' },
+  'l-marshalls-kingston': { hours: 'Diretórios divergem; confirmar pelo tel. 845-336-5170 ou no site da Marshalls.' },
+  'l-ross': { drive: '≈ 1h25 (rome2rio: Catskill Mountains ↔ Poughkeepsie 51 mi)', hours: 'Não confirmado (loja nova/não confirmada).' },
+  'l-woodbury': { hours: 'Todos os dias 10h–21h.' },
+  'l-kohls-hudson': { drive: '≈ 45–50 min (estimativa)', hours: 'Kohl’s seg–qua 9h–20h (outros dias: confirmar). Sephora segue o horário do Kohl’s.' },
+  'l-kohls-kingston': { hours: 'Sephora: seg–sáb 9h–21h, dom 9h–20h.' },
+  'l-sephora-pk': { drive: '≈ 1h25 (rome2rio)', hours: 'Confirmar no site da Sephora (shopping fecha mais cedo no domingo).' },
+  'o-tville': { drive: '≈ 10–15 min (estimativa)', bus: 'Trailways Hunter → Tannersville ≈ 10–13 min, 1 por dia (parada em 5980 Main St).', hours: 'Varia por loja; muitas fecham cedo no inverno. Confirmar.' },
+  'o-thrift': { drive: '≈ 30–40 min (estimativa)', bus: HB + 'Ônibus Hunter ↔ Catskill; confirmar horários.', hours: 'Não confirmado.' },
+  't-krt': { drive: '≈ 15–20 min até Haines Falls (estimativa)', bus: 'Greyhound/Trailways listam parada em Haines Falls; confirmar horários.', hours: 'Trilha pública, sem horário. Anoitece cedo no inverno (~16h30): comece de manhã.' },
+  't-kfalls': { drive: '≈ 15–20 min (estimativa)', bus: 'Parada em Haines Falls; depois caminhar ou carona. Confirmar.', hours: 'Sem horário. Use a luz do dia (~16h30 anoitece).' },
+  't-arb': { drive: '≈ 10–15 min (estimativa)', bus: 'Trailways Hunter → Tannersville ≈ 10–13 min, 1 por dia; depois a pé/carona.', hours: 'Do amanhecer ao anoitecer, o ano todo.' },
+  't-hrt': { drive: '≈ 5 min (em Hunter)', bus: 'Dá para chegar a pé/curta carona saindo da parada de Hunter (7738 Main St).', hours: 'Sem horário. Use a luz do dia.' },
+  't-huck': { drive: '≈ 10–15 min (estimativa)', bus: 'Trailways Hunter → Tannersville ≈ 10–13 min, 1 por dia; depois a pé.', hours: 'Sem horário. Use a luz do dia.' },
+  't-nsl': { drive: '≈ 20–25 min (estimativa)', bus: 'Sem ônibus direto até o parque; vai de ônibus até Haines Falls e depois precisa de carona.', hours: 'Parque aberto no inverno (taxa de entrada pode variar); confirmar no site do DEC.' },
+  't-tower': { drive: '≈ 25–30 min até a trilha (estimativa)', bus: 'Sem ônibus até a trilha: só de carro ou táxi.', hours: 'Sem horário. Saia cedo e volte antes de escurecer (~16h30).' },
+  't-mtn-trails': { drive: '≈ 10–15 min (estimativa)', bus: 'Trailways Hunter → Tannersville ≈ 10–13 min, 1 por dia; depois a pé.', hours: 'Fins de semana 9h–16h30 (diretório; depende de neve, confirmar pelo 518-589-5361).' },
+  't-rent': { drive: '≈ 10–15 min (estimativa)', bus: 'Trailways Hunter → Tannersville ≈ 10–13 min, 1 por dia.', hours: 'Não confirmado.' }
+};
+const NEARBY_DATE = '2026-12-01';
+const GGROUPS = ['Bancos', 'Supermercados', 'Lojas de desconto', 'Trilhas de inverno'];
+function viewGuide() {
+  const f = ui.pf.g || 'Bancos', all = f === 'Tudo';
+  const items = NEARBY.filter(x => all || x.g === f), mine = S.places;
+  const card = x0 => { const x = Object.assign({}, x0, INFO[x0.sid] || {}); return `<div class="card"><div class="t">${esc(x.name)}</div><div>${badge(x.g, 'bor')}${x.diff ? badge(x.diff, 'info') : ''}</div>${kv([['Endereço', x.address], ['De carro (a partir de Hunter)', x.drive || 'Confirmar no Maps'], ['De ônibus', x.bus || 'Sem ônibus confirmado'], ['Horário de funcionamento', x.hours || 'Confirmar']])}<div class="sub" style="margin-top:6px">${esc(x.notes || '')}</div><div class="acts">${link(x.url, 'Fonte / site')}<a class="btn s" href="${esc(mapsLink(x))}" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a></div></div>`; };
+  return `<div class="chips">${['Tudo', ...GGROUPS, 'Meus locais'].map(g => `<button class="${f === g ? 'on' : ''}" data-a="gg" data-v="${esc(g)}">${esc(g)}</button>`).join('')}</div>
+  ${f === 'Meus locais' || all ? `<div class="card"><h2>Meus locais</h2><div class="sub">Marque seu housing e o resort para ter tudo à mão.</div><div class="acts"><button class="btn p" data-a="add" data-e="place" data-cat="Housing">+ Housing</button><button class="btn b" data-a="add" data-e="place" data-cat="Resort/Trabalho">+ Resort</button><button class="btn" data-a="add" data-e="place">+ Outro local</button></div>
+    ${mine.map(p => `<div class="row"><div class="main"><div class="t">${PIN[p.cat] || PIN.Outro} ${esc(p.name)}</div><div class="sub">${esc(p.cat)}${p.address ? ' · ' + esc(p.address) : ''}</div>${p.notes ? `<div class="sub">${esc(p.notes)}</div>` : ''}<div class="sub">Tempo de carro, ônibus e horário: toque em Google Maps.</div><div class="acts"><a class="btn s" href="${esc(mapsLink(p))}" target="_blank" rel="noopener noreferrer">Google Maps</a><button class="btn s" data-a="edit" data-e="place" data-id="${p.id}">Editar</button><button class="btn s d" data-a="del" data-e="place" data-id="${p.id}" data-l="${esc(p.name)}">Excluir</button></div></div></div>`).join('') || '<div class="empty">Nada marcado ainda.</div>'}</div>` : ''}
+  ${f === 'Meus locais' ? '' : items.map(card).join('')}
+  ${f === 'Trilhas de inverno' || all ? '<div class="alert warn">Inverno: gelo, pouca luz e frio forte. Veja o clima, avise alguém, leve água, lanterna e roupa em camadas; trilhas longas só com snowshoes e experiência.</div>' : ''}
+  <div class="note">Pesquisado em ${fmtDate(NEARBY_DATE)} em sites oficiais e diretórios; tempos de carro marcados como estimativa são aproximações minhas, use o Google Maps para o tempo real; horários e funcionamento mudam, confirme antes de ir. Sem mapa: o app não consegue carregar mapas de terceiros; cada item abre no Google Maps. Quer mais lugares? Peça no chat.</div>`;
+}
+function placeKV(p) { return kv([['Endereço', p.address], ['Horários', p.hours], ['Preço', num(p.cost) != null ? mt(num(p.cost)) + (p.costNote ? ' · ' + p.costNote : '') : p.costNote], ['Fidelidade/cupons', p.loyalty], ['Trilha', p.cat === 'Trilha' ? [p.diff && p.diff !== '—' ? p.diff : '', p.dur].filter(Boolean).join(' · ') : ''], ['Alertas', p.alerts], ['Verificado', p.checked ? fmtDate(p.checked) : ''], ['Notas', p.notes]]); }
+
+function viewSettings() {
+  const s = S.setup, fr = [{ v: 'weekly', l: 'Semanal' }, { v: 'biweekly', l: 'Quinzenal (a cada 2 semanas)' }, { v: 'semimonthly', l: 'Duas vezes por mês (datas fixas)' }, { v: 'monthly', l: 'Mensal' }];
+  const F = (k, l, t, half, extra) => fieldHTML(Object.assign({ k, l, t: t || 'text', half }, extra || {}), s[k]);
+  const tpl = JSON.stringify({ wishlist: [], banks: [], places: [], expenses: [], incomes: [], trips: [], agenda: [] });
+  const st = stateOf(s.state), ctx = ctxOf(S), j0 = s.jobs[0], gw = (num(j0.rate) || 0) * (num(s.hoursWeek) || 0) * (PPY[s.freq] || 26) / 52 * 1;
+  const ex = gw > 0 ? taxEstimate(gw * (52 / (PPY[s.freq] || 26)), s, ctx.learned) : null;
+  return `${!s.done ? '<div class="alert info">Primeiro passo: preencha o que quiser e toque em “Salvar configuração”. Nada é presumido.</div>' : ''}
+  <form id="setup" class="card fg"><h2>Local e pagamento</h2>
+    ${F('city', 'Cidade (editável)')}${fieldHTML({ k: 'state', l: 'Estado onde mora/trabalha', t: 'select', o: STATE_OPTS }, s.state)}
+    ${F('localSales', 'Imposto de vendas LOCAL da sua cidade (%)', 'num', 1, { help: s.state === 'NY' ? 'Hunter/Greene County, NY: 4% (+4% do estado = 8%).' : 'Some o imposto do condado/cidade (veja o site do seu estado).' })}${F('hoursWeek', 'Horas previstas/semana', 'num', 1)}
+    <label class="f">Frequência de pagamento<select name="freq">${opt(fr, s.freq)}</select></label>
+    ${F('anchor', 'Data de um pagamento (qualquer, p/ semanal/quinzenal)', 'date')}${F('day1', 'Dia do mês 1 (mensal/duas vezes)', 'num', 1)}${F('day2', 'Dia do mês 2 (31 = último dia)', 'num', 1)}
+    <h2 style="margin-top:12px">Impostos do salário (estimativa)</h2>
+    <div class="note">Regras usadas: J-1 é isento de Social Security/Medicare (FICA); paga imposto federal e estadual. Estado: ${esc(st ? st.n : '—')} — ${st && st.inc ? 'imposto de renda estadual aplicado pela tabela 2026 (Tax Foundation).' : 'sem imposto de renda estadual sobre salário.'} O federal é uma aproximação de ${FED_DEFAULT}%.</div>
+    ${F('fedPct', `Federal (%) — vazio = ${FED_DEFAULT}% aprox.`, 'num', 1)}${F('stateTaxPct', 'Estadual (%) — vazio = tabela do estado', 'num', 1)}
+    <label class="f"><input type="checkbox" name="ficaExempt" style="width:auto"${s.ficaExempt !== false ? ' checked' : ''}> Isento de FICA (Social Security/Medicare) — padrão J-1</label>
+    <label class="f"><input type="checkbox" name="useLearned" style="width:auto"${s.useLearned !== false ? ' checked' : ''}> Usar a média dos meus paystubs confirmados quando existir${ctx.learned != null ? ` (hoje: ${(ctx.learned * 100).toFixed(1)}%)` : ''}</label>
+    ${ex ? `<div class="note">Exemplo com suas horas: descontos de ~${mt(ex.total)} por pagamento (${esc(ex.src)}).</div>` : ''}
+    <h2 style="margin-top:12px">Saldo, orçamento e meta</h2>
+    ${F('openingBalance', 'Saldo inicial registrado (US$)', 'num', 1)}${F('openingDate', 'Data desse saldo', 'date', 1)}${F('monthlyBudget', 'Orçamento mensal (US$)', 'num', 1)}${F('goal', 'Meta de economia (US$)', 'num', 1)}${F('goalDate', 'Prazo da meta', 'date', 1)}${F('maxBanks', 'Máx. de contas de banco p/ bônus', 'num', 1)}
+    <h2 style="margin-top:12px">Câmbio USD → BRL</h2>
+    ${F('fx', 'Cotação (R$ por US$ 1)', 'num', 1)}${F('fxDate', 'Data da cotação', 'date', 1)}<label class="f"><input type="checkbox" name="showBRL" style="width:auto"${s.showBRL ? ' checked' : ''}> Mostrar valores em R$ como secundário</label><div class="note">Cotação digitada por você (o app não consulta o câmbio). Peça a cotação do dia ao Claude e informe aqui.</div>
+    <h2 style="margin-top:12px">Limite mensal por categoria (opcional)</h2>
+    ${S.categories.map(c => `<label class="f half">${esc(c)}<input name="cb__${esc(c)}" inputmode="decimal" value="${esc(s.catBudgets[c] ?? '')}"></label>`).join('')}
+    <div class="foot" style="display:flex;justify-content:flex-end"><button class="btn p" type="submit">Salvar configuração</button></div></form>
+  <div class="card"><h2>Jobs e hora extra</h2>${s.jobs.map((j, i) => `<div class="row"><div class="main"><div class="t">${esc(j.name || 'Job sem nome')} ${i === 0 ? badge('principal', 'bor') : badge('second job', 'info')}</div><div class="sub">${esc(j.role || '')}${j.role ? ' · ' : ''}${num(j.rate) != null ? mt(num(j.rate)) + '/h' : 'sem salário/hora'} · extra a partir de ${num(j.otThreshold) || 40}h/sem × ${num(j.otMult) || 1.5}</div>
+    <div class="acts"><button class="btn s" data-a="edit" data-e="job" data-id="${j.id}">Editar</button>${s.jobs.length > 1 ? `<button class="btn s d" data-a="del" data-e="job" data-id="${j.id}" data-l="${esc(j.name || 'job')}">Remover</button>` : ''}</div></div></div>`).join('')}
+    ${s.jobs.length < 2 ? `<div class="acts"><button class="btn p s" data-a="add" data-e="job">+ Second job (opcional)</button></div>` : ''}<div class="note">Hora extra é automática: horas acima do limite semanal (seg–dom) valem o multiplicador de cada job (padrão 1,5×). Com dois empregadores, cada job conta separado.</div></div>
+  <div class="card"><h2>Gastos fixos mensais</h2>${s.fixed.length ? s.fixed.map(x => `<div class="row"><div class="main"><div class="t">${esc(x.name)}</div><div class="acts"><button class="btn s" data-a="edit" data-e="fixed" data-id="${x.id}">Editar</button><button class="btn s d" data-a="del" data-e="fixed" data-id="${x.id}" data-l="${esc(x.name)}">Excluir</button></div></div><div class="amt">${m(x.amount)}</div></div>`).join('') + `<div class="row"><div class="main"><b>Total fixo/mês</b></div><div class="amt">${m(sum(s.fixed.map(x => x.amount)))}</div></div>` : '<div class="empty">Nenhum cadastrado.</div>'}<div class="acts"><button class="btn p s" data-a="add" data-e="fixed">+ Gasto fixo</button></div><div class="note">Referência para o orçamento; não vira despesa automaticamente.</div></div>
+  <div class="card"><h2>Categorias de despesa</h2>${S.categories.map(c => `<div class="row" style="padding:6px 0"><div class="main"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${catColor(c)};margin-right:6px"></span>${esc(c)}</div><div class="acts" style="margin:0"><button class="btn s" data-a="edit" data-e="cat" data-id="${esc(c)}">Renomear</button><button class="btn s d" data-a="del" data-e="cat" data-id="${esc(c)}" data-l="${esc(c)}">Excluir</button></div></div>`).join('')}
+    <form id="addcat" class="acts"><input name="n" placeholder="Nova categoria" style="flex:1;margin:0"><button class="btn p" type="submit">Criar</button></form></div>
+  <div class="card"><h2>Armazenamento e backup</h2><div class="alert ${store.mode === 'cloud' ? 'ok' : 'warn'}">${esc(store.msg)}</div>${store.big ? '<div class="alert warn">Dados perto do limite da nuvem — exporte um backup.</div>' : ''}
+    <div class="note">Seus dados ficam em área privada ligada à sua conta (ninguém mais lê, nem quem receber o link do app). Se a nuvem não estiver ativa, ficam só neste navegador: faça backup JSON.</div>
+    <div class="acts"><button class="btn p" data-a="backup">Exportar backup (JSON)</button><button class="btn" data-a="restore">Restaurar backup</button><button class="btn" data-a="jsonimport">Mesclar JSON</button><button class="btn" data-a="csvexport">Despesas (CSV)</button><button class="btn" data-a="csvexport2">Receitas (CSV)</button></div>
+    <div class="acts"><button class="btn s" data-a="copy" data-text="${esc(tpl)}">Copiar modelo de importação</button><button class="btn s d" data-a="del" data-e="all" data-id="x" data-l="TODOS os dados do app">Apagar tudo</button></div></div>
+  <div class="card"><h2>Fontes e limitações</h2><ul class="note" style="padding-left:18px"><li>Imposto de vendas: Tax Foundation (1º jul 2026), estado + média local; Hunter/Greene County, NY = 8% (4% + 4%). Muda por cidade e por tipo de produto (algumas roupas são isentas em certos estados) — use “Isento” no item quando for o caso.</li><li>Imposto de renda estadual: tabelas 2026 da Tax Foundation (contribuinte solteiro, valores anualizados); federal é aproximação. Estimativa — o paystub manda, e o app aprende com ele.</li><li>FICA: J-1 em Work &amp; Travel é isento de Social Security/Medicare (IRS e patrocinadores).</li><li>O app não acessa banco, lojas nem a web: preços, ofertas e locais vêm de pesquisas feitas no chat e importadas aqui (ou digitadas).</li><li>Sem alertas em segundo plano dentro do app.</li></ul></div>`;
+}
+
+/* ---------- modal ---------- */
+function modalHTML() {
+  const md = ui.modal; if (!md) return '';
+  const wrap = body => `<div class="overlay" data-a="closeModal" data-self="1"><div class="modal" role="dialog" aria-modal="true">${body}</div></div>`;
+  if (md.kind === 'ent') { const E = ENT[md.ent]; return wrap(`<h2>${md.ent === 'buy' ? '' : md.id ? 'Editar ' : 'Novo(a) '}${E.title}</h2><form id="mform" class="fg">${formBody(E.fields(), Object.assign({ id: md.id }, md.vals))}<div class="foot"><button type="button" class="btn" data-a="closeModal">Cancelar</button><button type="submit" class="btn p">Salvar</button></div></form>`); }
+  if (md.kind === 'day') { const v = md.vals, jobs = S.setup.jobs; return wrap(`<h2>${fmtDate(md.date)}</h2><form id="dform" class="fg"><label class="f">O que foi esse dia?<select name="kind"><option value="plan"${v.kind === 'plan' ? ' selected' : ''}>Vou trabalhar (marcar o dia)</option><option value="work"${v.kind === 'work' ? ' selected' : ''}>Trabalhei (lançar horas)</option><option value="off"${v.kind === 'off' ? ' selected' : ''}>Day off</option><option value="clear">Limpar o dia</option></select></label>${jobs.length > 1 ? `<label class="f">Job<select name="jobId">${opt(jobOpts(), v.jobId)}</select></label>` : ''}<label class="f half">Entrada<input type="time" name="start" value="${esc(v.start)}"></label><label class="f half">Saída<input type="time" name="end" value="${esc(v.end)}"></label><label class="f half">Intervalo não pago (min)<input name="brk" inputmode="decimal" value="${esc(v.brk)}"></label><label class="f half">…ou total de horas<input name="hours" inputmode="decimal" value="${esc(v.hours)}"></label><div class="note">Marcar o dia não conta horas. Depois de trabalhar, volte no dia, escolha “Trabalhei” e preencha entrada e saída ou o total de horas.</div><div class="foot"><button type="button" class="btn" data-a="closeModal">Cancelar</button><button type="submit" class="btn p">Salvar</button></div></form>`); }
+  if (md.kind === 'confirm') return wrap(`<h2>Excluir?</h2><p>${md.ent === 'all' ? 'Isto apaga <b>todos</b> os dados do app (neste navegador e na nuvem). Exporte um backup antes.' : `Excluir “${esc(md.label)}”? Não dá para desfazer.`}</p><div class="foot"><button class="btn" data-a="closeModal">Cancelar</button><button class="btn d" data-a="doDelete">Excluir</button></div>`);
+  if (md.kind === 'export') return wrap(`<h2>${esc(md.filename)}</h2><div class="note">Seu navegador não permitiu baixar direto. Copie o conteúdo e salve em um arquivo com este nome.</div><pre class="out">${esc(md.text)}</pre><div class="foot"><button class="btn" data-a="closeModal">Fechar</button><button class="btn p" data-a="copy" data-text="${esc(md.text)}">Copiar</button></div>`);
+  if (md.kind === 'csvres') { const r = md.res; return wrap(`<h2>Resultado da importação</h2><div class="alert ok">${r.added} importada(s), ${r.skipped} repetida(s), ${r.bad} sem data ou valor.</div><div class="alert warn" role="alert">${r.rejected.length} linha(s) recusada(s) por data impossível no formato ${esc(md.fmtL)}: não foram importadas. Confira e corrija no arquivo. Primeiras:</div><ul class="note" style="padding-left:18px">${r.rejected.slice(0, 5).map(x => `<li>Linha ${x.row} dos dados: “${esc(x.date)}”</li>`).join('')}</ul><div class="foot"><button class="btn p" data-a="closeModal">Fechar</button></div>`); }
+  if (md.kind === 'csv') return wrap(`<h2>Importar despesas (CSV)</h2><div class="note">Colunas: data/date, valor/amount (obrigatórias), estabelecimento, categoria, pagamento, observação. Datas aaaa-mm-dd, mm/dd/aaaa ou dd/mm/aaaa (escolha o formato abaixo). Repetidas (mesma data, valor e local) são ignoradas.</div><label class="f">Arquivo<input type="file" id="csvfile" accept=".csv,text/csv,text/plain"></label><label class="f">…ou cole o CSV<textarea id="csvtext" style="min-height:120px"></textarea></label><label class="f">Formato da data<select id="csvfmt"><option value="mdy" selected>Mês/dia/ano (extrato dos EUA)</option><option value="dmy">Dia/mês/ano</option></select></label><div id="csvprev" class="note" aria-live="polite">Cole ou escolha o arquivo para ver a primeira data.</div><div class="foot"><button class="btn" data-a="closeModal">Cancelar</button><button class="btn p" data-a="csvgo">Importar</button></div>`);
+  if (md.kind === 'json') return wrap(`<h2>${md.replace ? 'Restaurar backup' : 'Importar JSON'}</h2><div class="note">${md.replace ? 'Substitui TODOS os dados atuais pelo backup.' : 'Cole o JSON enviado pelo Claude (listas: wishlist, banks, places, expenses, incomes, trips, agenda). Itens novos são adicionados; ids já existentes são ignorados.'}</div><label class="f">Arquivo<input type="file" id="jsonfile" accept=".json,application/json,text/plain"></label><label class="f">…ou cole aqui<textarea id="jsontext" style="min-height:140px"></textarea></label><div class="foot"><button class="btn" data-a="closeModal">Cancelar</button><button class="btn p" data-a="jsongo">${md.replace ? 'Restaurar' : 'Importar'}</button></div>`);
+  return '';
+}
+
+/* ---------- render ---------- */
+const TABS = [['home', '◉', 'Início'], ['work', '◷', 'Trabalho'], ['fin', '＄', 'Finanças'], ['wish', '☆', 'Wishlist'], ['trips', '✈', 'Viagens'], ['bank', '▤', 'Bancos'], ['guide', '⌖', 'Guia']];
+function render() {
+  const ae = document.activeElement, fid = ae && ae.id, ss = ae && ae.selectionStart;
+  const views = { home: viewHome, work: viewWork, fin: viewFin, wish: viewWish, trips: viewTrips, bank: viewBank, guide: viewGuide, settings: viewSettings };
+  let body; try { body = views[ui.tab](); } catch (e) { body = `<div class="alert bad">Erro ao desenhar a tela: ${esc(e.message)}</div>`; }
+  const app = $('#app'); app.classList.toggle('swap', !!ui.swap); ui.swap = false;
+  app.innerHTML = `<header class="top"><div class="brand"><h1><img src="${LOGO}" alt="W&amp;T HUB" height="40"></h1><small>Your Work &amp; Travel Companion</small></div><div class="city"><div>${esc(S.setup.city || '')}</div><button class="btn s" data-a="tab" data-t="settings">⚙ Ajustes</button></div></header><div style="margin:0 0 4px"><span class="chip" id="chip">${esc(store.msg)}</span></div>${store.notice ? `<div class="alert warn" role="alert">${esc(store.notice.t)}<div class="acts"><button class="btn s" data-a="copyNotice">Copiar texto salvo</button><button class="btn s" data-a="dismissNotice">Entendi</button></div></div>` : ''}${body}
+  <nav class="bottom"><div class="in">${TABS.map(([k, i, l]) => `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-t="${k}"><b>${i}</b>${l}</button>`).join('')}</div></nav>${modalHTML()}${ui.toast ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ''}`;
+  if (fid) { const el = document.getElementById(fid); if (el && el.tagName !== 'BODY') { el.focus(); try { if (ss != null) el.setSelectionRange(ss, ss); } catch (e) { } } }
+}
+
+/* ---------- events ---------- */
+function setStage(id, v) {
+  const b = S.banks.find(x => x.id === id); if (!b) return;
+  const bp = bankPlan(S), wasSlot = SLOT_STAGES.includes(b.stage);
+  if (SLOT_STAGES.includes(v) && !wasSlot && bp.used >= bp.max) { toast(`Limite de ${bp.max} contas atingido — descarte ou conclua outra (ou ajuste o limite em Ajustes)`); return; }
+  b.stage = v;
+  if (v === 'Conta aberta' && !b.openedDate) b.openedDate = T0();
+  if (v === 'Bônus recebido') { b.bonusReceivedDate = T0(); if (num(b.bonusReceivedAmt) == null) b.bonusReceivedAmt = num(b.bonus); }
+  commit();
+}
+const ACT = {
+  day: d => { const ex = S.agenda.filter(a => a.date === d.date), w = ex.find(a => a.type !== 'off'); ui.modal = { kind: 'day', date: d.date, vals: { kind: ex.some(a => a.type === 'off') ? 'off' : !w ? (d.date > T0() ? 'plan' : 'work') : w.status === 'Planejado' ? (d.date > T0() ? 'plan' : 'work') : 'work', jobId: (w && w.jobId) || S.setup.jobs[0].id, start: w ? w.start : '', end: w ? w.end : '', brk: w ? w.brk : '', hours: w ? w.hours : '' } }; render(); },
+  cal: d => { const cur = ui.calMonth || T0().slice(0, 7); if (d.v === '0') ui.calMonth = T0().slice(0, 7); else { let y = +cur.slice(0, 4), mo = +cur.slice(5, 7) + (+d.v); if (mo < 1) { mo = 12; y--; } if (mo > 12) { mo = 1; y++; } ui.calMonth = y + '-' + String(mo).padStart(2, '0'); } render(); },
+  genFood: d => { const t = S.trips.find(x => x.id === d.id), days = t.dayTrip === 'Sim' || !t.start || !t.end ? 1 : Math.max(1, d2n(t.end) - d2n(t.start) + 1), n = Math.max(1, num(t.travelers) || 1), v = num(t.foodDay) * days * n; t.items = (t.items || []).filter(i => !i.autoFood); t.items.push({ id: uid(), autoFood: true, category: 'Alimentação', status: 'Estimativa', desc: `Alimentação (${mt(num(t.foodDay))} × ${days} dia(s) × ${n} pessoa(s))`, planned: v }); toast('Alimentação calculada'); commit(); },
+  tab: (d, el, ev) => { if (ev) ev.preventDefault(); ui.swap = ui.tab !== d.t; ui.tab = d.t; ui.touched = true; if (d.t !== 'trips') ui.tripId = null; render(); window.scrollTo(0, 0); },
+  fin: d => { ui.fin = d.v; render(); }, range: d => { ui.range = d.v; render(); }, gv: d => { ui.gv = d.v; render(); },
+  add: d => { const ex = {}; if (d.date) ex.date = d.date; if (d.cat) ex.cat = d.cat; if (d.tc) ex.category = d.tc; openEnt(d.e, null, d.p, ex); }, edit: d => openEnt(d.e, d.id, d.p), del: d => askDelete(d.e, d.id, d.p, d.l), doDelete: () => doDelete(),
+  closeModal: () => { ui.modal = null; render(); const o = ui.opener, b = o && [...document.querySelectorAll('[data-a]')].find(x => Object.keys(o).every(k => x.dataset[k] === o[k])); ui.opener = null; if (b) b.focus(); },
+  trip: d => { ui.tripId = d.id; ui.swap = true; render(); window.scrollTo(0, 0); }, tripback: () => { ui.tripId = null; render(); },
+  buy: d => { const w = S.wishlist.find(x => x.id === d.id); openEnt('buy', d.id, null, { price: num(w.boughtPrice) != null ? num(w.boughtPrice) : wishCalc(w, T0(), S.setup).landed }); },
+  optToItem: d => { const t = S.trips.find(x => x.id === d.p), o = t.options.find(x => x.id === d.id); const cat = { 'Hospedagem': 'Hospedagem', 'Atividade': 'Passeios' }[o.type] || 'Transporte'; t.items = t.items || []; t.items.push({ id: uid(), category: cat, status: 'Estimativa', desc: `${o.type}: ${o.name}`, planned: num(o.price), url: o.url, source: [o.source, o.checked ? fmtDate(o.checked) : ''].filter(Boolean).join(' · ') }); toast('Adicionado ao orçamento'); commit(); },
+  posttrip: d => { const n = postTripExpenses(S, d.id, T0()); toast(n ? `${n} despesa(s) lançada(s) em Viagens` : 'Nada novo a lançar (sem duplicar)'); commit(); },
+  copy: async d => { try { await navigator.clipboard.writeText(d.text); toast('Copiado — cole no chat com o Claude'); } catch (e) { ui.modal = { kind: 'export', filename: 'texto', text: d.text }; render(); } },
+  csvimport: () => { ui.csvSrc = ''; ui.modal = { kind: 'csv' }; render(); },
+  csvexport: () => deliver('despesas.csv', csvBuild(['date', 'amount', 'merchant', 'category', 'payment', 'note'], S.expenses.slice().sort((a, b) => a.date.localeCompare(b.date)).map(e => [e.date, e.amount, e.merchant, e.category, e.payment, e.note]))),
+  csvexport2: () => { const ctx = ctxOf(S); deliver('receitas.csv', csvBuild(['date', 'status', 'employer', 'hours', 'ot_hours', 'tips', 'gross', 'deductions', 'net'], S.incomes.map(i => { const c = incomeCalc(i, ctx); return [i.date, i.status, i.employer, i.hours, i.otHours, i.tips, c.gross, c.ded, c.net]; }))); },
+  backup: () => deliver('wt-hub-backup-' + T0() + '.json', JSON.stringify(S, null, 1)),
+  copyNotice: () => ACT.copy({ text: store.notice ? store.notice.text : '' }), dismissNotice: () => { store.notice = null; render(); },
+  restore: () => { ui.modal = { kind: 'json', replace: true }; render(); }, jsonimport: () => { ui.modal = { kind: 'json' }; render(); },
+  csvgo: async () => { let text = $('#csvtext').value; const f = $('#csvfile').files[0]; if (f) text = await f.text(); if (!text.trim()) { toast('Cole ou escolha um CSV'); return; } const fmt = $('#csvfmt').value, r = importExpensesCSV(S, text, fmt); if (r.error) { ui.modal = null; toast(r.error); } else if (r.rejected.length) ui.modal = { kind: 'csvres', res: r, fmtL: FMT_L[fmt] }; else { ui.modal = null; toast(`${r.added} importada(s), ${r.skipped} repetida(s), ${r.bad} inválida(s)`); } commit(); },
+  jsongo: async () => { let text = $('#jsontext').value; const f = $('#jsonfile').files[0]; if (f) text = await f.text(); let o; try { o = JSON.parse(text); } catch (e) { toast('JSON inválido'); return; }
+    if (ui.modal.replace) { if (!o || !o.setup) { toast('Isso não parece um backup do W&T HUB'); return; } S = normalizeState(o); ui.modal = null; toast('Backup restaurado'); commit(); return; }
+    const r = mergeImport(S, o); ui.modal = null; if (r.error) { toast(r.error); render(); return; } toast('Importado: ' + (Object.entries(r).map(([k, v]) => `${v} ${k}`).join(', ') || 'nada novo')); commit(); },
+  wk: d => { ui.weekSel = d.v === '0' ? weekStart(T0()) : addDays(ui.weekSel, +d.v); render(); },
+  markWeek: () => { const ws = weekStart(T0()); let n = 0; for (let i = 0; i < 5; i++) { const d = addDays(ws, i); if (!S.agenda.some(a => a.date === d)) { S.agenda.push({ id: uid(), type: 'shift', date: d, jobId: S.setup.jobs[0].id, start: '', end: '', brk: 0, status: 'Planejado' }); n++; } } toast(n ? `${n} dia(s) marcado(s) como trabalho` : 'Esses dias já têm marcação'); commit(); },
+  copyWeek: () => { const cw = weekStart(T0()), prev = addDays(cw, -7); let n = 0; S.agenda.filter(a => a.date >= prev && a.date < cw).forEach(a => { const nd = addDays(a.date, 7); if (!S.agenda.some(x => x.date === nd && x.type === a.type && x.start === a.start && x.end === a.end && x.jobId === a.jobId)) { S.agenda.push(Object.assign({}, a, { id: uid(), date: nd, status: 'Planejado' })); n++; } }); toast(n ? `${n} item(ns) copiado(s) da semana anterior` : 'Nada novo para copiar'); commit(); },
+  toggleDone: d => { const a = S.agenda.find(x => x.id === d.id); a.status = a.status === 'Feito' ? 'Planejado' : 'Feito'; commit(); },
+  genPay: () => { const r = calc(S, T0()); if (!r.prev) { toast('Configure o pagamento primeiro'); return; } const g = genPeriodIncomes(S, r.prev, r.next); toast(g.n ? `${g.n} pagamento(s) estimado(s) gerado(s)/atualizado(s) — veja em Finanças › Receitas` : g.skipped ? 'Já confirmado com paystub — não alterei' : 'Sem horas na agenda neste período'); commit(); },
+  stage: d => setStage(d.id, d.v), flag: d => { const b = S.banks.find(x => x.id === d.id); b[d.k] = !b[d.k]; commit(); },
+  addChase: () => { S.banks.push({ id: uid(), name: 'Chase', type: 'Checking', stage: 'Escolhida', bonus: 400, minDeposit: 1000, req: 'Receber US$ 1.000 em direct deposit (informado por você; dá para cumprir nos 2 primeiros paychecks).', offerStatus: 'Não confirmada', elig: 'Confirmar com o banco', notes: 'Prazo e regras exatas: confirmar na oferta oficial da Chase antes de abrir.' }); toast('Chase adicionado: US$ 400 com US$ 1.000 em direct deposit'); commit(); },
+  addCapOne: () => { S.banks.push({ id: uid(), name: 'Capital One', type: 'Checking', stage: 'Pesquisando', offerStatus: 'Não confirmada', elig: 'Confirmar com o banco', notes: 'Planejado como 2ª conta, depois do bônus do Chase. Bônus e requisitos: a pesquisar.' }); toast('Capital One adicionado como próximo'); commit(); },
+    gg: d => { ui.pf.g = d.v; render(); }
+};
+document.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (!el) return; if (el.dataset.self && e.target !== el) return; const fn = ACT[el.dataset.a]; const had = !!ui.modal; if (fn) fn(el.dataset, el, e); if (!had && ui.modal) ui.opener = Object.assign({}, el.dataset); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.modal) { e.preventDefault(); ACT.closeModal(); } });
+function onFilter(e) { const el = e.target.closest('[data-f]'); if (!el) return; const parts = el.dataset.f.split('.'); if (parts.length === 2) ui[parts[0]][parts[1]] = el.value; else ui[parts[0]] = parts[0] === 'mapR' ? +el.value : el.value; render(); }
+document.addEventListener('change', onFilter); document.addEventListener('input', e => { if (e.target.id === 'csvtext') csvPreview(); }); document.addEventListener('change', async e => { if (e.target.id === 'csvfmt') csvPreview(); else if (e.target.id === 'csvfile') { ui.csvSrc = e.target.files[0] ? await e.target.files[0].text() : ''; csvPreview(); } }); document.addEventListener('input', e => { if (e.target.matches && e.target.matches('input[data-f]')) onFilter(e); });
+document.addEventListener('submit', e => {
+  e.preventDefault(); const id = e.target.id;
+  if (id === 'dform') { const fd = new FormData(e.target), md = ui.modal, k = fd.get('kind'), jid = fd.get('jobId') || S.setup.jobs[0].id;
+    if (k === 'plan') { /* sem validação: horas opcionais */ }
+    if (k === 'work') { const st = String(fd.get('start') || ''), en = String(fd.get('end') || ''), hh = num(fd.get('hours')); if (!((st && en) || hh > 0)) { toast('Informe entrada e saída, ou o total de horas'); return; } }
+    { const st = String(fd.get('start') || ''), en = String(fd.get('end') || ''); if (k !== 'off' && k !== 'clear' && st && st === en) { md.vals = Object.assign({}, md.vals, { kind: k, jobId: jid, start: st, end: en, brk: fd.get('brk'), hours: fd.get('hours') }); toast('Entrada e saída iguais: confira o horário (um turno não pode ter 24h).'); return; } }
+    S.agenda = S.agenda.filter(a => !(a.date === md.date && (k === 'work' || k === 'plan' ? (a.type === 'off' || (a.jobId || S.setup.jobs[0].id) === jid) : true)));
+    if (k === 'off') S.agenda.push({ id: uid(), type: 'off', date: md.date });
+    if (k === 'work' || k === 'plan') S.agenda.push({ id: uid(), type: 'shift', date: md.date, jobId: jid, start: String(fd.get('start') || ''), end: String(fd.get('end') || ''), brk: num(fd.get('brk')) || 0, hours: num(fd.get('hours')), status: k === 'work' ? 'Feito' : 'Planejado' });
+    ui.modal = null; commit(); }
+  else if (id === 'mform') saveEnt(e.target);
+  else if (id === 'qwish') { const fd = new FormData(e.target), url = String(fd.get('url') || '').trim(); if (!safeUrl(url)) { toast('O link precisa começar com https://'); return; } const f = wishFromLink(url);
+    S.wishlist.push({ id: uid(), name: f.name || f.host || 'Produto', url, store: f.host, state: S.setup.state, taxExempt: 'Não', target: num(fd.get('target')), status: 'Quero comprar', priority: 'Média' }); toast('Adicionado — use “Pedir promoção ao Claude” para checar o preço'); commit(); }
+  else if (id === 'setup') { const fd = new FormData(e.target), s = S.setup; ['city', 'state', 'freq', 'anchor', 'goalDate', 'openingDate', 'fxDate'].forEach(k => s[k] = String(fd.get(k) || '').trim()); ['localSales', 'hoursWeek', 'day1', 'day2', 'openingBalance', 'monthlyBudget', 'goal', 'fx', 'fedPct', 'stateTaxPct', 'maxBanks'].forEach(k => { const v = num(fd.get(k)); s[k] = v == null ? '' : v; });
+    if (s.maxBanks === '') s.maxBanks = 3; s.showBRL = fd.get('showBRL') === 'on'; s.ficaExempt = fd.get('ficaExempt') === 'on'; s.useLearned = fd.get('useLearned') === 'on';
+    S.categories.forEach(c => { const v = num(fd.get('cb__' + c)); if (v == null) delete s.catBudgets[c]; else s.catBudgets[c] = v; });
+    if (s.showBRL && !s.fx) { s.showBRL = false; toast('Informe a cotação para mostrar R$'); } else toast('Configuração salva');
+    s.done = true; ui.tab = 'home'; commit(); window.scrollTo(0, 0); }
+  else if (id === 'addcat') { const n = String(new FormData(e.target).get('n') || '').trim(); if (!n) return; if (S.categories.includes(n)) { toast('Categoria já existe'); return; } S.categories.push(n); commit(); }
+});
+if (typeof document !== 'undefined') initStore();
+// App instalável (PWA): fora do claude.ai registra o service worker (abre sem internet). No artefato do claude.ai isso é bloqueado e não roda.
+if (typeof claude === 'undefined' && typeof navigator !== 'undefined' && 'serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script></body></html>
