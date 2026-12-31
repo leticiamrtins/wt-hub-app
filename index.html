@@ -183,10 +183,10 @@ const d2n = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.U
 const n2d = n => { const d = new Date(n * 864e5); return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()); };
 const addDays = (iso, k) => n2d(d2n(iso) + k);
 const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
-const weekStart = iso => { const n = d2n(iso); const dow = (new Date(n * 864e5).getUTCDay() + 6) % 7; return n2d(n - dow); };
+const weekStart = iso => { const n = d2n(iso); const dow = new Date(n * 864e5).getUTCDay(); return n2d(n - dow); };
 const fmtDate = iso => iso ? iso.split('-').reverse().join('/') : '—';
 const fmtDateShort = iso => iso ? iso.slice(8) + '/' + iso.slice(5, 7) : '—';
-const DOW = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+const DOW = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
 function paydaysInRange(su, a, b) {
   const out = []; const A = d2n(a), B = d2n(b);
@@ -305,13 +305,14 @@ function rangeHours(S, jobId, from, to) { // inclui só os dias no intervalo, ma
   }
   return { reg, ot };
 }
-function genPeriodIncomes(S, prev, next) {
+function genPeriodIncomes(S, prev, next, pp) {
   const ctx = ctxOf(S); let n = 0, skipped = 0;
   ctx.jobs.forEach(j => {
-    const { reg, ot } = rangeHours(S, j.id, prev, addDays(next, -1)); if (reg + ot <= 0) return;
+    const from = pp ? pp[0] : prev, to = pp ? pp[1] : addDays(next, -1);
+    const { reg, ot } = rangeHours(S, j.id, from, to); if (reg + ot <= 0) return;
     const key = `period|${next}|${j.id}`; let ex = S.incomes.find(i => i.auto === key);
     if (ex && ex.status === 'confirmado') { skipped++; return; }
-    const data = { status: 'estimado', date: next, periodStart: prev, periodEnd: addDays(next, -1), employer: j.name || 'Job', role: j.role || '', jobId: j.id, rate: num(j.rate), hours: Math.round(reg * 100) / 100, otHours: Math.round(ot * 100) / 100, auto: key, gross: null, net: null, deductions: ex ? ex.deductions : null, tips: ex ? ex.tips : null };
+    const data = { status: 'estimado', date: next, periodStart: from, periodEnd: to, employer: j.name || 'Job', role: j.role || '', jobId: j.id, rate: num(j.rate), hours: Math.round(reg * 100) / 100, otHours: Math.round(ot * 100) / 100, auto: key, gross: null, net: null, deductions: ex ? ex.deductions : null, tips: ex ? ex.tips : null };
     if (ex) Object.assign(ex, data); else { S.incomes.push(Object.assign({ id: uid() }, data)); }
     n++;
   });
@@ -854,6 +855,64 @@ function prompt(kind, ctx) {
 const askBtn = (text, label) => `<button class="btn s" data-a="copy" data-text="${esc(text)}">${esc(label || 'Copiar pedido p/ Claude')}</button>`;
 
 /* ---------- views ---------- */
+/* salário semanal: semana dom–sáb, pago na quinta seguinte */
+function payPeriod(su, next) { return su.freq === 'weekly' ? [addDays(next, -11), addDays(next, -5)] : null; }
+function payCards() {
+  const T = T0(), su = S.setup, ctx = ctxOf(S), job = su.jobs[0], rate = num(job.rate), lr = ctx.learned;
+  const conf = S.incomes.filter(i => i.status === 'confirmado').sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const rows = conf.map(i => ({ i, c: incomeCalc(i, ctx) })).filter(x => x.c.gross != null && !x.c.missingNet);
+  const gross = sum(rows.map(x => x.c.gross)), tax = sum(rows.map(x => x.c.ded));
+  const keys = [['ss', 'Social Security'], ['medicare', 'Medicare'], ['fed', 'Federal'], ['state', 'Estado NY'], ['outros', 'NY SDI + Paid Family Leave']];
+  const det = rows.filter(x => x.i.tx && Math.abs(sum(Object.values(x.i.tx)) - x.c.ded) < .05);
+  const calcNet = h => { const t = num(job.otThreshold) || 40, g = (Math.min(h, t) + Math.max(0, h - t) * (num(job.otMult) || 1.5)) * rate; return { g, n: g - taxEstimate(g, su, lr).total }; };
+  let weeks = '';
+  if (rate != null) {
+    const sunday = addDays(T, -new Date(d2n(T) * 864e5).getUTCDay());
+    for (let k = -1; k < 4; k++) {
+      const a = addDays(sunday, k * 7), b = addDays(a, 6), pay = addDays(b, 5);
+      if (conf.some(i => i.date === pay)) continue;
+      const h = sum(S.agenda.filter(x => x.type !== 'off' && x.date >= a && x.date <= b && (x.jobId || job.id) === job.id).map(shiftHours));
+      const r = h > 0 ? calcNet(h) : null;
+      weeks += `<div class="row"><div class="main"><div class="t">Cai em ${fmtDate(pay)}</div><div class="sub">semana ${fmtDateShort(a)}–${fmtDateShort(b)} · ${r ? fmtH(h) + ' na agenda' : 'sem horas na agenda'}</div></div><div class="amt est">${r ? m(r.n) : '—'}</div></div>`;
+    }
+  }
+  const ch = num(ui.calcH), r = rate != null && ch > 0 ? calcNet(ch) : null;
+  return `<div class="card"><h2>Quanto vou receber por semana (já sem impostos)</h2>
+    ${rate == null ? '<div class="empty">Informe seu salário/hora em Ajustes.</div>' : `<label class="f">Calcular: quantas horas na semana?<input id="calcH" data-f="calcH" inputmode="decimal" value="${esc(ui.calcH || '')}" placeholder="ex.: 30"></label>
+    ${r ? `<div class="v">${m(r.n)}</div><div class="sub">bruto ${mt(r.g)} − impostos ~${mt(r.g - r.n)}</div>` : ''}${weeks}
+    <div class="note">Estimativa: ${mt(rate)}/h${lr != null ? `, descontando ${(lr * 100).toFixed(1)}% (média dos seus paystubs)` : ''}. Lance as horas na aba Trabalho.</div>`}
+    ${rows.length ? `<h3>Já recebidos</h3>${rows.map(x => `<div class="row"><div class="main"><div class="t">${fmtDate(x.i.date)}</div><div class="sub">bruto ${mt(x.c.gross)} − impostos ${mt(x.c.ded)}${x.i.note ? ' · ' + esc(x.i.note) : ''}</div></div><div class="amt pos">${m(x.c.net)}</div></div>`).join('')}` : ''}</div>
+  <div class="card"><h2>Total de impostos já pagos</h2><div class="v">${m(tax)}</div><div class="sub">sobre ${mt(gross)} de salário bruto lançado</div>
+    ${det.length ? `<div class="kv">${keys.map(([k, l]) => `<span>${l}</span><span>${mt(sum(det.map(x => x.i.tx[k])))}</span>`).join('')}</div>` : ''}</div>`;
+}
+function viewSimple() {
+  if (!S.setup.done) return viewHome();
+  const ctx = ctxOf(S), su = S.setup, job = su.jobs[0], rate = num(job.rate) || 0, lr = ctx.learned;
+  const inc = S.incomes.map(i => ({ i, c: incomeCalc(i, ctx) })), conf = inc.filter(x => x.i.status === 'confirmado');
+  const starts = [...new Set(S.agenda.filter(a => a.type !== 'off').map(a => weekStart(a.date)).concat(inc.filter(x => x.i.periodStart).map(x => weekStart(x.i.periodStart))))].sort().reverse();
+  const cards = starts.map(a => {
+    const b = addDays(a, 6), shifts = S.agenda.filter(x => x.type !== 'off' && x.date >= a && x.date <= b), h = sum(shifts.map(shiftHours));
+    const th = num(job.otThreshold) || 40, ot = Math.max(0, h - th), gross = (h - ot + ot * (num(job.otMult) || 1.5)) * rate;
+    const paid = inc.filter(x => x.i.periodStart && weekStart(x.i.periodStart) === a), got = paid.filter(x => x.i.status === 'confirmado');
+    const planned = shifts.some(x => x.status === 'Planejado');
+    let label, tone, value, extra = '';
+    if (got.length) {
+      const miss = gross - sum(got.map(x => x.c.gross));
+      value = sum(got.map(x => x.c.net)); label = miss > 1 ? 'Faltando dinheiro' : 'Recebido'; tone = miss > 1 ? 'bad' : 'ok';
+      if (miss > 1) extra = `Faltam ${mt(miss)} (antes dos impostos)`;
+    } else if (paid.length) {
+      value = sum(paid.map(x => x.c.net)); label = 'Confirme se caiu'; tone = 'warn'; extra = `Holerite de ${fmtDate(paid[0].i.date)}. Caiu? Confirme em Finanças › Salários`;
+    } else {
+      value = gross - taxEstimate(gross, su, lr).total; label = 'Previsão'; tone = 'info'; extra = `Deve cair em ${fmtDate(addDays(b, 5))}${planned ? ' · inclui dias planejados' : ''}`;
+    }
+    return `<div class="card"><div class="row" style="border:0;padding:0"><div class="main"><div class="t">${fmtDateShort(a)} a ${fmtDateShort(b)}</div>${badge(label, tone)}</div><div class="amt">${m(value)}<span class="brl">líquido</span></div></div>
+      <div class="sub" style="margin-top:6px">${fmtH(h)}${ot > 0 ? ` (${fmtH(ot)} extras)` : ''} · bruto esperado ${mt(gross)}</div>${extra ? `<div class="sub">${esc(extra)}</div>` : ''}</div>`;
+  }).join('');
+  const tax = sum(conf.filter(x => !x.c.missingNet && x.c.gross != null).map(x => x.c.ded));
+  return `<div class="card hero"><div class="l">Já caiu na conta (salário)</div><div class="v">${m(sum(conf.map(x => x.c.net)))}</div><div class="s">Impostos já pagos: ${mt(tax)}</div></div>
+  <div class="acts"><button class="btn p" data-a="tab" data-t="work">Lançar horas</button></div>
+  ${cards || '<div class="empty">Lance suas horas na aba Trabalho.</div>'}`;
+}
 function viewHome() {
   const T = T0(), r = calc(S, T), bp = bankPlan(S);
   if (!S.setup.done) return `<div class="card"><h2>Bem-vindo ao W&T HUB</h2><p>Comece pela configuração: cidade, estado, empregador, salário/hora, pagamento, orçamento e meta. Só o que você informar entra nos cálculos.</p><button class="btn p" data-a="tab" data-t="settings">Configurar agora</button></div>`;
@@ -865,6 +924,7 @@ function viewHome() {
   return `<div class="card hero"><div class="l">Saldo registrado (real)</div><div class="v">${m(r.balance)}</div>
     <div class="s">${r.hasOpening ? 'Saldo inicial + recebido confirmado − gastos' : 'Sem saldo inicial informado: considera só o que foi lançado'}${r.pendingNet ? ` · Previsto, não disponível: +${mt(r.pendingNet)}` : ''}</div></div>
   ${r.alerts.map(a => `<div class="alert ${a.lvl}">${esc(a.t)}</div>`).join('')}
+  ${payCards()}
   <div class="grid" style="margin-top:10px">
     <div class="card"><div class="k">Total recebido (confirmado)</div><div class="v">${m(r.received)}</div><div class="sub">Este mês: ${mt(r.receivedMonth)}</div></div>
     <div class="card"><div class="k">Gasto no mês</div><div class="v">${m(r.spentMonth)}</div><div class="sub">${r.monthBudget ? `de ${mt(r.monthBudget)} (${Math.round(r.spentMonth / r.monthBudget * 100)}%)` : 'Sem orçamento definido'}</div></div>
@@ -898,15 +958,15 @@ function viewWork() {
     if (wk.ot > 0) { const inRange = days.some(d => d.date >= first && d.date <= last); if (inRange) mOT += wk.ot; }
     ws = addDays(ws, 7);
   }
-  const cur = weekSummary(S, weekStart(T)), per = r.prev && r.next ? jobs.map(j => { const h = rangeHours(S, j.id, r.prev, addDays(r.next, -1)), rate = num(j.rate); return { j, h, gross: rate != null ? h.reg * rate + h.ot * rate * (num(j.otMult) || 1.5) : null }; }) : [];
-  return `<div class="card hero"><div class="l">Esta semana (seg–dom)</div><div class="v">${fmtH(cur.hours)}</div><div class="s">${fmtH(cur.reg)} normais${cur.ot > 0 ? ` · <b>${fmtH(cur.ot)} extras (${otMultTxt(cur.byJob.filter(x => x.ot > 0).map(x => x.job))})</b>` : ' · extra só acima de ' + (num(jobs[0].otThreshold) || 40) + 'h'} · bruto estimado ${mt(cur.gross)}</div></div>
+  const cur = weekSummary(S, weekStart(T)), pr = r.prev && r.next ? (payPeriod(S.setup, r.next) || [r.prev, addDays(r.next, -1)]) : null, per = pr ? jobs.map(j => { const h = rangeHours(S, j.id, pr[0], pr[1]), rate = num(j.rate); return { j, h, gross: rate != null ? h.reg * rate + h.ot * rate * (num(j.otMult) || 1.5) : null }; }) : [];
+  return `<div class="card hero"><div class="l">Esta semana (dom–sáb)</div><div class="v">${fmtH(cur.hours)}</div><div class="s">${fmtH(cur.reg)} normais${cur.ot > 0 ? ` · <b>${fmtH(cur.ot)} extras (${otMultTxt(cur.byJob.filter(x => x.ot > 0).map(x => x.job))})</b>` : ' · extra só acima de ' + (num(jobs[0].otThreshold) || 40) + 'h'} · bruto estimado ${mt(cur.gross)}</div></div>
   <div class="cal-nav"><button class="btn s" data-a="cal" data-v="-1">←</button><b>${monthName}</b><button class="btn s" data-a="cal" data-v="1">→</button><button class="btn s" data-a="cal" data-v="0">Hoje</button></div>
   <div class="cal"><div class="cal-row cal-h">${DOW.map(d => `<span>${d.slice(0, 3)}</span>`).join('')}<span>Σ semana</span></div>${rows}</div>
   <div class="cal-leg"><span><i class="dot plan"></i> Vou trabalhar</span><span><i class="dot work"></i> Trabalhei</span><span><i class="dot off"></i> Day off</span></div>
   <div class="acts" style="margin:0 0 8px"><button class="btn s" data-a="markWeek">Marcar seg–sex desta semana</button><button class="btn s" data-a="copyWeek">Copiar a semana passada</button></div>
   ${(() => { const pend = S.agenda.filter(a => a.type !== 'off' && a.status === 'Planejado' && a.date <= T && !S.agenda.some(x => x.date === a.date && x.type !== 'off' && x.status !== 'Planejado')).map(a => a.date).filter((d, i, arr) => arr.indexOf(d) === i).sort(); return pend.length ? `<div class="card"><h2>Dias para lançar as horas</h2>${pend.map(d => `<div class="row"><div class="main"><div class="t">${fmtDate(d)}</div><div class="sub">Marcado como dia de trabalho</div></div><button class="btn s p" data-a="day" data-date="${d}">Lançar horas</button></div>`).join('')}</div>` : ''; })()}
   <div class="grid"><div class="card"><div class="k">Horas no mês</div><div class="v">${fmtH(mHours)}</div><div class="sub">${mDays} dia(s) trabalhado(s)</div></div><div class="card"><div class="k">Extras no mês</div><div class="v">${fmtH(mOT)}</div><div class="sub">${mOff} day off</div></div></div>
-  <div class="card"><h2>Período de pagamento atual</h2>${r.prev ? `<div class="sub">${fmtDate(r.prev)} → ${fmtDate(addDays(r.next, -1))} · pagamento em ${fmtDate(r.next)}</div>${per.map(x => `<div class="row"><div class="main"><div class="t">${esc(x.j.name || 'Job')}</div><div class="sub">normais ${fmtH(x.h.reg)} · extras ${fmtH(x.h.ot)}</div></div><div class="amt">${x.gross != null ? m(x.gross) : '—'}<span class="brl">bruto est.</span></div></div>`).join('')}
+  <div class="card"><h2>Período de pagamento atual</h2>${r.prev ? `<div class="sub">${fmtDate(pr[0])} → ${fmtDate(pr[1])} · pagamento em ${fmtDate(r.next)}</div>${per.map(x => `<div class="row"><div class="main"><div class="t">${esc(x.j.name || 'Job')}</div><div class="sub">normais ${fmtH(x.h.reg)} · extras ${fmtH(x.h.ot)}</div></div><div class="amt">${x.gross != null ? m(x.gross) : '—'}<span class="brl">bruto est.</span></div></div>`).join('')}
     <div class="acts"><button class="btn p" data-a="genPay">Gerar pagamento estimado do período</button></div><div class="note">Cria um pagamento <b>estimado</b> com as horas do calendário e os impostos do seu estado. Não entra no saldo até você informar o valor que caiu na conta.</div>` : '<div class="empty">Defina a frequência e uma data de pagamento em Ajustes.</div>'}</div>
   <div class="note">Hora extra: horas acima de ${num(jobs[0].otThreshold) || 40}h na semana valem ${num(jobs[0].otMult) || 1.5}×${multi ? ' (cada job conta separado)' : ''}. Ajuste em Ajustes › Jobs.</div>`;
 }
@@ -1124,7 +1184,7 @@ function viewSettings() {
     <div class="foot" style="display:flex;justify-content:flex-end"><button class="btn p" type="submit">Salvar configuração</button></div></form>
   <div class="card"><h2>Jobs e hora extra</h2>${s.jobs.map((j, i) => `<div class="row"><div class="main"><div class="t">${esc(j.name || 'Job sem nome')} ${i === 0 ? badge('principal', 'bor') : badge('second job', 'info')}</div><div class="sub">${esc(j.role || '')}${j.role ? ' · ' : ''}${num(j.rate) != null ? mt(num(j.rate)) + '/h' : 'sem salário/hora'} · extra a partir de ${num(j.otThreshold) || 40}h/sem × ${num(j.otMult) || 1.5}</div>
     <div class="acts"><button class="btn s" data-a="edit" data-e="job" data-id="${j.id}">Editar</button>${s.jobs.length > 1 ? `<button class="btn s d" data-a="del" data-e="job" data-id="${j.id}" data-l="${esc(j.name || 'job')}">Remover</button>` : ''}</div></div></div>`).join('')}
-    ${s.jobs.length < 2 ? `<div class="acts"><button class="btn p s" data-a="add" data-e="job">+ Second job (opcional)</button></div>` : ''}<div class="note">Hora extra é automática: horas acima do limite semanal (seg–dom) valem o multiplicador de cada job (padrão 1,5×). Com dois empregadores, cada job conta separado.</div></div>
+    ${s.jobs.length < 2 ? `<div class="acts"><button class="btn p s" data-a="add" data-e="job">+ Second job (opcional)</button></div>` : ''}<div class="note">Hora extra é automática: horas acima do limite semanal (dom–sáb) valem o multiplicador de cada job (padrão 1,5×). Com dois empregadores, cada job conta separado.</div></div>
   <div class="card"><h2>Gastos fixos mensais</h2>${s.fixed.length ? s.fixed.map(x => `<div class="row"><div class="main"><div class="t">${esc(x.name)}</div><div class="acts"><button class="btn s" data-a="edit" data-e="fixed" data-id="${x.id}">Editar</button><button class="btn s d" data-a="del" data-e="fixed" data-id="${x.id}" data-l="${esc(x.name)}">Excluir</button></div></div><div class="amt">${m(x.amount)}</div></div>`).join('') + `<div class="row"><div class="main"><b>Total fixo/mês</b></div><div class="amt">${m(sum(s.fixed.map(x => x.amount)))}</div></div>` : '<div class="empty">Nenhum cadastrado.</div>'}<div class="acts"><button class="btn p s" data-a="add" data-e="fixed">+ Gasto fixo</button></div><div class="note">Referência para o orçamento; não vira despesa automaticamente.</div></div>
   <div class="card"><h2>Categorias de despesa</h2>${S.categories.map(c => `<div class="row" style="padding:6px 0"><div class="main"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${catColor(c)};margin-right:6px"></span>${esc(c)}</div><div class="acts" style="margin:0"><button class="btn s" data-a="edit" data-e="cat" data-id="${esc(c)}">Renomear</button><button class="btn s d" data-a="del" data-e="cat" data-id="${esc(c)}" data-l="${esc(c)}">Excluir</button></div></div>`).join('')}
     <form id="addcat" class="acts"><input name="n" placeholder="Nova categoria" style="flex:1;margin:0"><button class="btn p" type="submit">Criar</button></form></div>
@@ -1150,10 +1210,10 @@ function modalHTML() {
 }
 
 /* ---------- render ---------- */
-const TABS = [['home', '◉', 'Início'], ['work', '◷', 'Trabalho'], ['fin', '＄', 'Finanças'], ['wish', '☆', 'Wishlist'], ['trips', '✈', 'Viagens'], ['bank', '▤', 'Bancos'], ['guide', '⌖', 'Guia']];
+const TABS = [['home', '◉', 'Início'], ['work', '◷', 'Trabalho'], ['fin', '＄', 'Finanças'], ['wish', '☆', 'Wishlist'], ['trips', '✈', 'Viagens'], ['bank', '▤', 'Bancos']];
 function render() {
   const ae = document.activeElement, fid = ae && ae.id, ss = ae && ae.selectionStart;
-  const views = { home: viewHome, work: viewWork, fin: viewFin, wish: viewWish, trips: viewTrips, bank: viewBank, guide: viewGuide, settings: viewSettings };
+  const views = { home: viewSimple, work: viewWork, fin: viewFin, wish: viewWish, trips: viewTrips, bank: viewBank, guide: viewGuide, settings: viewSettings };
   let body; try { body = views[ui.tab](); } catch (e) { body = `<div class="alert bad">Erro ao desenhar a tela: ${esc(e.message)}</div>`; }
   const app = $('#app'); app.classList.toggle('swap', !!ui.swap); ui.swap = false;
   app.innerHTML = `<header class="top"><div class="brand"><h1><img src="${LOGO}" alt="W&amp;T HUB" height="40"></h1><small>Your Work &amp; Travel Companion</small></div><div class="city"><div>${esc(S.setup.city || '')}</div><button class="btn s" data-a="tab" data-t="settings">⚙ Ajustes</button></div></header><div style="margin:0 0 4px"><span class="chip" id="chip">${esc(store.msg)}</span></div>${store.notice ? `<div class="alert warn" role="alert">${esc(store.notice.t)}<div class="acts"><button class="btn s" data-a="copyNotice">Copiar texto salvo</button><button class="btn s" data-a="dismissNotice">Entendi</button></div></div>` : ''}${body}
@@ -1195,10 +1255,10 @@ const ACT = {
     if (ui.modal.replace) { if (!o || !o.setup) { toast('Isso não parece um backup do W&T HUB'); return; } S = normalizeState(o); ui.modal = null; toast('Backup restaurado'); commit(); return; }
     const r = mergeImport(S, o); ui.modal = null; if (r.error) { toast(r.error); render(); return; } toast('Importado: ' + (Object.entries(r).map(([k, v]) => `${v} ${k}`).join(', ') || 'nada novo')); commit(); },
   wk: d => { ui.weekSel = d.v === '0' ? weekStart(T0()) : addDays(ui.weekSel, +d.v); render(); },
-  markWeek: () => { const ws = weekStart(T0()); let n = 0; for (let i = 0; i < 5; i++) { const d = addDays(ws, i); if (!S.agenda.some(a => a.date === d)) { S.agenda.push({ id: uid(), type: 'shift', date: d, jobId: S.setup.jobs[0].id, start: '', end: '', brk: 0, status: 'Planejado' }); n++; } } toast(n ? `${n} dia(s) marcado(s) como trabalho` : 'Esses dias já têm marcação'); commit(); },
+  markWeek: () => { const ws = weekStart(T0()); let n = 0; for (let i = 1; i <= 5; i++) { const d = addDays(ws, i); if (!S.agenda.some(a => a.date === d)) { S.agenda.push({ id: uid(), type: 'shift', date: d, jobId: S.setup.jobs[0].id, start: '', end: '', brk: 0, status: 'Planejado' }); n++; } } toast(n ? `${n} dia(s) marcado(s) como trabalho` : 'Esses dias já têm marcação'); commit(); },
   copyWeek: () => { const cw = weekStart(T0()), prev = addDays(cw, -7); let n = 0; S.agenda.filter(a => a.date >= prev && a.date < cw).forEach(a => { const nd = addDays(a.date, 7); if (!S.agenda.some(x => x.date === nd && x.type === a.type && x.start === a.start && x.end === a.end && x.jobId === a.jobId)) { S.agenda.push(Object.assign({}, a, { id: uid(), date: nd, status: 'Planejado' })); n++; } }); toast(n ? `${n} item(ns) copiado(s) da semana anterior` : 'Nada novo para copiar'); commit(); },
   toggleDone: d => { const a = S.agenda.find(x => x.id === d.id); a.status = a.status === 'Feito' ? 'Planejado' : 'Feito'; commit(); },
-  genPay: () => { const r = calc(S, T0()); if (!r.prev) { toast('Configure o pagamento primeiro'); return; } const g = genPeriodIncomes(S, r.prev, r.next); toast(g.n ? `${g.n} pagamento(s) estimado(s) gerado(s)/atualizado(s) — veja em Finanças › Receitas` : g.skipped ? 'Já confirmado com paystub — não alterei' : 'Sem horas na agenda neste período'); commit(); },
+  genPay: () => { const r = calc(S, T0()); if (!r.prev) { toast('Configure o pagamento primeiro'); return; } const g = genPeriodIncomes(S, r.prev, r.next, payPeriod(S.setup, r.next)); toast(g.n ? `${g.n} pagamento(s) estimado(s) gerado(s)/atualizado(s) — veja em Finanças › Receitas` : g.skipped ? 'Já confirmado com paystub — não alterei' : 'Sem horas na agenda neste período'); commit(); },
   stage: d => setStage(d.id, d.v), flag: d => { const b = S.banks.find(x => x.id === d.id); b[d.k] = !b[d.k]; commit(); },
   addChase: () => { S.banks.push({ id: uid(), name: 'Chase', type: 'Checking', stage: 'Escolhida', bonus: 400, minDeposit: 1000, req: 'Receber US$ 1.000 em direct deposit (informado por você; dá para cumprir nos 2 primeiros paychecks).', offerStatus: 'Não confirmada', elig: 'Confirmar com o banco', notes: 'Prazo e regras exatas: confirmar na oferta oficial da Chase antes de abrir.' }); toast('Chase adicionado: US$ 400 com US$ 1.000 em direct deposit'); commit(); },
   addCapOne: () => { S.banks.push({ id: uid(), name: 'Capital One', type: 'Checking', stage: 'Pesquisando', offerStatus: 'Não confirmada', elig: 'Confirmar com o banco', notes: 'Planejado como 2ª conta, depois do bônus do Chase. Bônus e requisitos: a pesquisar.' }); toast('Capital One adicionado como próximo'); commit(); },
@@ -1229,6 +1289,4 @@ document.addEventListener('submit', e => {
   else if (id === 'addcat') { const n = String(new FormData(e.target).get('n') || '').trim(); if (!n) return; if (S.categories.includes(n)) { toast('Categoria já existe'); return; } S.categories.push(n); commit(); }
 });
 if (typeof document !== 'undefined') initStore();
-// App instalável (PWA): fora do claude.ai registra o service worker (abre sem internet). No artefato do claude.ai isso é bloqueado e não roda.
-if (typeof claude === 'undefined' && typeof navigator !== 'undefined' && 'serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script></body></html>

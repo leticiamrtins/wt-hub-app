@@ -1,6 +1,6 @@
 // Service worker do W&T HUB instalável (PWA). Só roda fora do claude.ai (lá é bloqueado).
 // 626291501 é trocado pelo build.sh a cada build, para o celular baixar a versão nova.
-const CACHE = 'wthub-626291501';
+const CACHE = 'wthub-1798744586';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
