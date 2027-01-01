@@ -763,13 +763,14 @@ const ENT = {
     { k: 'diff', l: 'Trilha: dificuldade', t: 'select', o: DIFF, half: 1, adv: 1 }, { k: 'dur', l: 'Trilha: duração', t: 'text', half: 1, adv: 1 },
     { k: 'alerts', l: 'Alertas / sazonalidade', t: 'text', adv: 1 }, { k: 'url', l: 'Link oficial', t: 'text', adv: 1 }, { k: 'checked', l: 'Data da verificação', t: 'date', adv: 1 }, { k: 'notes', l: 'Notas', t: 'textarea', adv: 1 }],
     def: () => ({ cat: 'Lazer', worth: 'Vale a pena', diff: '—' }) },
+  tip: { title: 'Gorjeta', fields: () => [{ k: 'date', l: 'Dia', t: 'date', req: 1, half: 1 }, { k: 'tips', l: 'Valor (US$)', t: 'num', req: 1, half: 1 }, ...(S.setup.jobs.length > 1 ? [{ k: 'jobId', l: 'Job', t: 'select', o: jobOpts() }] : []), { k: 'note', l: 'Observação', t: 'text' }], def: () => ({ date: T0(), jobId: S.setup.jobs[S.setup.jobs.length - 1].id }) },
   fixed: { title: 'Gasto fixo mensal', fields: () => [{ k: 'name', l: 'Nome (ex.: aluguel)', t: 'text', req: 1 }, { k: 'amount', l: 'Valor mensal (US$)', t: 'num', req: 1 }], def: () => ({}) },
   cat: { title: 'Renomear categoria', fields: () => [{ k: 'name', l: 'Nome', t: 'text', req: 1 }], def: () => ({}) },
   buy: { title: 'Marcar como comprado', fields: () => [{ k: 'date', l: 'Data da compra', t: 'date', req: 1, half: 1 }, { k: 'price', l: 'Valor pago (US$)', t: 'num', req: 1, half: 1 }, { k: 'payment', l: 'Forma de pagamento', t: 'select', o: PAY_METHODS, blank: '—' }], def: () => ({ date: T0() }) }
 };
 function coll(ent, parent) {
   switch (ent) {
-    case 'expense': return S.expenses; case 'income': return S.incomes; case 'wish': return S.wishlist; case 'trip': return S.trips; case 'bank': return S.banks; case 'place': return S.places; case 'fixed': return S.setup.fixed;
+    case 'expense': return S.expenses; case 'income': case 'tip': return S.incomes; case 'wish': return S.wishlist; case 'trip': return S.trips; case 'bank': return S.banks; case 'place': return S.places; case 'fixed': return S.setup.fixed;
     case 'job': return S.setup.jobs; case 'shift': case 'off': return S.agenda;
     case 'tripitem': { const t = S.trips.find(x => x.id === parent); return t.items = t.items || []; }
     case 'option': { const t = S.trips.find(x => x.id === parent); return t.options = t.options || []; }
@@ -809,6 +810,7 @@ function saveEnt(form) {
     if (ent === 'income' && data.status === 'confirmado' && data.net == null) { ui.modal.vals = Object.assign({}, ui.modal.vals, data); toast('Pagamento recebido: informe o valor líquido (o que caiu na conta).'); return; }
     if (ent === 'shift' && data.start && data.start === data.end) { ui.modal.vals = Object.assign({}, ui.modal.vals, data); toast('Entrada e saída iguais: confira o horário (um turno não pode ter 24h).'); return; }
     if (ent === 'expense') data.amount = Math.abs(data.amount || 0);
+    if (ent === 'tip') { if (!(data.tips > 0)) { ui.modal.vals = Object.assign({}, ui.modal.vals, data); toast('Informe o valor da gorjeta.'); return; } const j = S.setup.jobs.find(x => x.id === data.jobId) || S.setup.jobs[0]; Object.assign(data, { jobId: j.id, employer: j.name, role: j.role, status: 'confirmado', gross: data.tips, net: data.tips }); }
     if (E.tag) data.type = E.tag;
     if ((ent === 'shift' || ent === 'income') && !data.jobId) data.jobId = S.setup.jobs[0].id;
     if (ent === 'income') { const j = S.setup.jobs.find(x => x.id === data.jobId) || S.setup.jobs[0]; data.employer = j.name; data.role = j.role; }
@@ -910,7 +912,8 @@ function viewSimple() {
       <div class="sub" style="margin-top:6px">${fmtH(h)}${ot > 0 ? ` (${fmtH(ot)} extras)` : ''} · bruto esperado ${mt(gross)}</div>${extra ? `<div class="sub">${esc(extra)}</div>` : ''}${other.map(x => `<div class="sub">+ ${esc(x.j.name)}: ${fmtH(x.h)}</div>`).join('')}</div>`;
   }).join('');
   const tax = sum(conf.filter(x => !x.c.missingNet && x.c.gross != null).map(x => x.c.ded));
-  return `<div class="card hero"><div class="l">Já caiu na conta (salário)</div><div class="v">${m(sum(conf.map(x => x.c.net)))}</div><div class="s">Impostos já pagos: ${mt(tax)}</div>${tipsTotal ? `<div class="s">Gorjetas em dinheiro: ${mt(tipsTotal)}</div>` : ''}</div>
+  return `<div class="card hero"><div class="l">Já caiu na conta (salário)</div><div class="v">${m(sum(conf.map(x => x.c.net)))}</div><div class="s">Impostos já pagos: ${mt(tax)}</div></div>
+  <div class="card"><h2>Gorjetas</h2><div class="amt pos">${m(tipsTotal)}</div>${S.incomes.filter(isTip).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5).map(i => `<div class="row"><div class="main"><div class="t">${fmtDate(i.date)} · ${mt(num(i.tips))}</div><div class="sub">${esc(i.employer || '')}</div></div><button class="btn s" data-a="edit" data-e="tip" data-id="${i.id}">Editar</button></div>`).join('')}<div class="acts"><button class="btn p" data-a="add" data-e="tip">+ Gorjeta</button></div></div>
   <div class="acts"><button class="btn p" data-a="tab" data-t="work">Lançar horas</button></div>
   ${cards || '<div class="empty">Lance suas horas na aba Trabalho.</div>'}`;
 }
@@ -1002,7 +1005,7 @@ function viewFin() {
   <div class="note"><b>Aqui ficam seus salários.</b> Não precisa de comprovante: quando o dinheiro cair na conta, abra o pagamento e informe só o <b>valor líquido</b> que apareceu no app do banco. Enquanto você não informar, ele é só uma <b>previsão</b> e não entra no saldo. A previsão desconta impostos automaticamente (${esc(stateName(S.setup.state))}${S.setup.ficaExempt ? ', FICA isento' : ''}); ${lr != null && S.setup.useLearned !== false ? `usando a média dos seus paystubs (${(lr * 100).toFixed(1)}% de desconto).` : 'informe o 1º valor recebido para calibrar.'}</div>
   <div class="card">${list.length ? list.map(i => { const c = incomeCalc(i, ctx), conf = i.status === 'confirmado'; return `<div class="row"><div class="main"><div class="t">${esc(i.employer || 'Pagamento')} ${badge(conf ? 'Recebido' : 'Previsão', conf ? 'ok' : 'warn')}${i.auto ? badge('da agenda', 'info') : ''}</div><div class="sub">${fmtDate(i.date)}${i.periodStart ? ` · período ${fmtDateShort(i.periodStart)}–${fmtDateShort(i.periodEnd)}` : ''}</div>
     ${kv([['Gross', c.gross != null ? mt(c.gross) : ''], ['Horas', i.hours != null || i.otHours != null ? `${i.hours || 0}h + ${i.otHours || 0}h extra` : ''], ['Tips', i.tips != null ? mt(i.tips) : ''], ['Descontos', c.gross != null ? mt(c.ded) + (c.autoDed ? ' (estimado)' : '') : ''], ['↳ Federal / Estado / FICA', c.est ? `${mt(c.est.fed)} / ${mt(c.est.state)} / ${mt(c.est.fica)}` : '']])}
-    <div class="acts"><button class="btn s" data-a="edit" data-e="income" data-id="${i.id}">${conf ? 'Editar' : 'Informar valor recebido'}</button><button class="btn s d" data-a="del" data-e="income" data-id="${i.id}" data-l="${esc(i.employer || 'pagamento')}">Excluir</button></div></div><div class="amt ${conf ? 'pos' : 'est'}">${m(c.net)}<span class="brl">líquido</span></div></div>`; }).join('') : '<div class="empty">Nenhum pagamento ainda. Lance suas horas no calendário (aba Trabalho) e gere o estimado.</div>'}</div>`;
+    <div class="acts"><button class="btn s" data-a="edit" data-e="${isTip(i) ? 'tip' : 'income'}" data-id="${i.id}">${conf ? 'Editar' : 'Informar valor recebido'}</button><button class="btn s d" data-a="del" data-e="income" data-id="${i.id}" data-l="${esc(i.employer || 'pagamento')}">Excluir</button></div></div><div class="amt ${conf ? 'pos' : 'est'}">${m(c.net)}<span class="brl">líquido</span></div></div>`; }).join('') : '<div class="empty">Nenhum pagamento ainda. Lance suas horas no calendário (aba Trabalho) e gere o estimado.</div>'}</div>`;
 }
 
 function viewWish() {
