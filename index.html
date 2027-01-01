@@ -224,8 +224,9 @@ function stateIncomeRate(code, annual) { // taxa efetiva (0..1) sobre o bruto an
   tax = Math.max(0, tax - (s.inc.cr || 0));
   return tax / annual;
 }
+const isTip = i => num(i.tips) > 0 && num(i.hours) == null && num(i.gross) === num(i.tips);
 function learnedRate(S) {
-  const l = S.incomes.filter(i => i.status === 'confirmado' && num(i.gross) > 0 && num(i.net) != null).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 4);
+  const l = S.incomes.filter(i => i.status === 'confirmado' && !isTip(i) && num(i.gross) > 0 && num(i.net) != null).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 4);
   if (!l.length) return null;
   const g = sum(l.map(i => num(i.gross))), n = sum(l.map(i => num(i.net)));
   return Math.max(0, (g - n) / g);
@@ -888,10 +889,10 @@ function payCards() {
 function viewSimple() {
   if (!S.setup.done) return viewHome();
   const ctx = ctxOf(S), su = S.setup, job = su.jobs[0], rate = num(job.rate) || 0, lr = ctx.learned;
-  const inc = S.incomes.map(i => ({ i, c: incomeCalc(i, ctx) })), conf = inc.filter(x => x.i.status === 'confirmado');
+  const inc = S.incomes.map(i => ({ i, c: incomeCalc(i, ctx) })), conf = inc.filter(x => x.i.status === 'confirmado' && !isTip(x.i)), tipsTotal = sum(inc.filter(x => x.i.status === 'confirmado' && isTip(x.i)).map(x => x.c.net));
   const starts = [...new Set(S.agenda.filter(a => a.type !== 'off').map(a => weekStart(a.date)).concat(inc.filter(x => x.i.periodStart).map(x => weekStart(x.i.periodStart))))].sort().reverse();
   const cards = starts.map(a => {
-    const b = addDays(a, 6), shifts = S.agenda.filter(x => x.type !== 'off' && x.date >= a && x.date <= b), h = sum(shifts.map(shiftHours));
+    const b = addDays(a, 6), all = S.agenda.filter(x => x.type !== 'off' && x.date >= a && x.date <= b), shifts = all.filter(x => !x.jobId || x.jobId === job.id), h = sum(shifts.map(shiftHours)), other = su.jobs.slice(1).map(j => ({ j, h: sum(all.filter(x => x.jobId === j.id).map(shiftHours)) })).filter(x => x.h > 0);
     const th = num(job.otThreshold) || 40, ot = Math.max(0, h - th), gross = (h - ot + ot * (num(job.otMult) || 1.5)) * rate;
     const paid = inc.filter(x => x.i.periodStart && weekStart(x.i.periodStart) === a), got = paid.filter(x => x.i.status === 'confirmado');
     const planned = shifts.some(x => x.status === 'Planejado');
@@ -906,10 +907,10 @@ function viewSimple() {
       value = gross - taxEstimate(gross, su, lr).total; label = 'Previsão'; tone = 'info'; extra = `Deve cair em ${fmtDate(addDays(b, 5))}${planned ? ' · inclui dias planejados' : ''}`;
     }
     return `<div class="card"><div class="row" style="border:0;padding:0"><div class="main"><div class="t">${fmtDateShort(a)} a ${fmtDateShort(b)}</div>${badge(label, tone)}</div><div class="amt">${m(value)}<span class="brl">líquido</span></div></div>
-      <div class="sub" style="margin-top:6px">${fmtH(h)}${ot > 0 ? ` (${fmtH(ot)} extras)` : ''} · bruto esperado ${mt(gross)}</div>${extra ? `<div class="sub">${esc(extra)}</div>` : ''}</div>`;
+      <div class="sub" style="margin-top:6px">${fmtH(h)}${ot > 0 ? ` (${fmtH(ot)} extras)` : ''} · bruto esperado ${mt(gross)}</div>${extra ? `<div class="sub">${esc(extra)}</div>` : ''}${other.map(x => `<div class="sub">+ ${esc(x.j.name)}: ${fmtH(x.h)}</div>`).join('')}</div>`;
   }).join('');
   const tax = sum(conf.filter(x => !x.c.missingNet && x.c.gross != null).map(x => x.c.ded));
-  return `<div class="card hero"><div class="l">Já caiu na conta (salário)</div><div class="v">${m(sum(conf.map(x => x.c.net)))}</div><div class="s">Impostos já pagos: ${mt(tax)}</div></div>
+  return `<div class="card hero"><div class="l">Já caiu na conta (salário)</div><div class="v">${m(sum(conf.map(x => x.c.net)))}</div><div class="s">Impostos já pagos: ${mt(tax)}</div>${tipsTotal ? `<div class="s">Gorjetas em dinheiro: ${mt(tipsTotal)}</div>` : ''}</div>
   <div class="acts"><button class="btn p" data-a="tab" data-t="work">Lançar horas</button></div>
   ${cards || '<div class="empty">Lance suas horas na aba Trabalho.</div>'}`;
 }
